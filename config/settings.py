@@ -5,7 +5,7 @@ env=environ.Env(DEBUG=(bool,False))
 if (BASE_DIR/'.env').exists(): environ.Env.read_env(BASE_DIR/'.env')
 SECRET_KEY=env('DJANGO_SECRET_KEY', default='unsafe-development-key-change-before-deployment')
 DEBUG=env('DEBUG', default=True)
-ALLOWED_HOSTS=env.list('ALLOWED_HOSTS', default=['127.0.0.1','localhost'])
+ALLOWED_HOSTS = ['mlimi-hub-mw.onrender.com', 'localhost', '127.0.0.1']
 INSTALLED_APPS=[
 'django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles',
 'rest_framework','accounts','agriculture','scanner','marketplace','community','subscriptions','knowledge','core']
