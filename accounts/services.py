@@ -15,7 +15,9 @@ def issue_otp(phone, channel, purpose, ip=None, email=None):
     OtpCode.objects.filter(phone_number=phone,purpose=purpose,used_at__isnull=True).update(used_at=now)
     OtpCode.objects.create(phone_number=phone,code_hash=hashlib.sha256(code.encode()).hexdigest(),purpose=purpose,expires_at=now+timedelta(minutes=5))
     # Console/email are development adapters. Wire approved SMS and WhatsApp providers before production.
-    if channel=='email' and email: send_mail('Your Mlimi Hub verification code',f'Your code is {code}. It expires in 5 minutes.',settings.DEFAULT_FROM_EMAIL,[email], fail_silently=True)
+    if channel=='email' and email:
+    send_mail('Your Mlimi Hub verification code', f'Your code is {code}.', settings.DEFAULT_FROM_EMAIL, [email], fail_silently=True)
+    print(f"[OTP] email={email} code={code}", flush=True)
     elif settings.DEBUG and settings.OTP_PROVIDER=='console': print(f'[MLIMI HUB DEV OTP] {phone}: {code}')
     else: raise RuntimeError('OTP provider is not configured. Contact the system administrator.')
     log.was_sent=True; log.save(update_fields=['was_sent']); return code
