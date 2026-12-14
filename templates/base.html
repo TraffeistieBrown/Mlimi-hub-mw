@@ -1,0 +1,127 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="{% trans 'Mlimi Hub — agricultural support for Malawian farmers: crop & livestock screening, farm records, marketplace and knowledge.' %}">
+  <title>{% block title %}Mlimi Hub{% endblock %}</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261214-4">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{% trans 'Skip to main content' %}</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark hub-nav sticky-top" aria-label="{% trans 'Main navigation' %}">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'core:home' %}">
+        <img src="{%static 'images/logo.jpeg'%}" alt="Mlimi Hub logo" class="brand-logo" width="32" height="32">
+        <span>MLIMI HUB</span>
+      </a>
+      {# Language choice stays reachable on every page and screen size, even with the mobile menu closed. #}
+      <form method="post" action="{% url 'accounts:language' %}" class="lang-switch d-lg-none ms-auto me-2">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <label class="visually-hidden" for="lang-select-mobile">{% trans 'Language' %}</label>
+        <select id="lang-select-mobile" name="language" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="{% trans 'Language' %}">
+          <option value="en" {% if site_language == 'en' %}selected{% endif %}>English</option>
+          <option value="ny" {% if site_language == 'ny' %}selected{% endif %}>Chichewa</option>
+        </select>
+      </form>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{% trans 'Toggle navigation' %}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'marketplace:list' %}">{% trans 'Marketplace' %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'agriculture:catalogue' %}">{% trans 'Crops & Animals' %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'subscriptions:plans' %}">{% trans 'Packages' %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">{% trans 'About' %}</a></li>
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'core:dashboard' %}">{% trans 'Dashboard' %}</a></li>
+          {% endif %}
+        </ul>
+        <div class="d-flex flex-wrap align-items-center gap-2 text-white nav-actions">
+          {% if user.is_authenticated %}
+            <a class="nav-link d-inline-flex align-items-center gap-1 px-2" href="{% url 'accounts:profile' %}" aria-label="{% trans 'Profile' %}" title="{% trans 'Profile' %}">
+              {% if user.photo %}<img src="{{ user.photo.url }}" class="profile-avatar" alt="">{% else %}<i class="bi bi-person-circle fs-5" aria-hidden="true"></i>{% endif %}
+              <span class="d-none d-md-inline">{% trans 'Profile' %}</span>
+            </a>
+            <a class="btn btn-sm btn-outline-light text-decoration-none" href="{% url 'accounts:logout' %}">{% trans 'Logout' %}</a>
+          {% else %}
+            <a class="btn btn-sm btn-outline-light" href="{% url 'accounts:login' %}">{% trans 'Login' %}</a>
+            <a class="btn btn-sm btn-harvest" href="{% url 'accounts:register' %}">{% trans 'Join free' %}</a>
+          {% endif %}
+          <form method="post" action="{% url 'accounts:language' %}" class="lang-switch">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <label class="visually-hidden" for="lang-select">{% trans 'Language' %}</label>
+            <select id="lang-select" name="language" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="{% trans 'Language' %}">
+              <option value="en" {% if site_language == 'en' %}selected{% endif %}>English</option>
+              <option value="ny" {% if site_language == 'ny' %}selected{% endif %}>Chichewa</option>
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container py-4 flex-grow-1">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="hub-footer mt-auto">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fs-4" aria-hidden="true">🌱</span>
+            <strong class="fs-5">MLIMI HUB</strong>
+          </div>
+          <p class="mb-2 opacity-90">{% trans 'Smart farming tools for Malawian farmers — crop & livestock health awareness, records, marketplace and trusted knowledge.' %}</p>
+          <p class="small mb-0 opacity-75">{% trans 'English & Chichewa · Built for Malawi' %}</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="text-uppercase small fw-semibold mb-3 opacity-75">{% trans 'Explore' %}</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="{% url 'marketplace:list' %}">{% trans 'Marketplace' %}</a></li>
+            <li><a href="{% url 'agriculture:catalogue' %}">{% trans 'Crops & Animals' %}</a></li>
+            <li><a href="{% url 'subscriptions:plans' %}">{% trans 'Packages' %}</a></li>
+            <li><a href="{% url 'core:about' %}">{% trans 'About' %}</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h6 class="text-uppercase small fw-semibold mb-3 opacity-75">{% trans 'Important' %}</h6>
+          <p class="small opacity-90 mb-0">
+            {% trans 'AI screening is preliminary decision support only. It does not replace qualified extension officers, veterinarians or laboratory diagnosis.' %}
+          </p>
+        </div>
+      </div>
+      <hr class="border-secondary opacity-25 my-4">
+      <div class="d-flex flex-wrap justify-content-between gap-2 small opacity-75">
+        <span>&copy; {% now "Y" %} Mlimi Hub</span>
+        <span>{% trans 'Designed by Victory Lab' %}</span>
+        <span>{% trans 'Designed for farmers in Malawi' %}</span>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/app.js' %}?v=20261214-4"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

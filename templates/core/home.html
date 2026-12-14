@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{%load static%}s
+{% block title %}Mlimi Hub | Smart Farming for Malawi{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-5">
+  <div class="row align-items-center position-relative" style="z-index:1">
+    <div class="col-lg-7">
+      <span class="eyebrow">Built for Malawian farmers</span>
+      <h1 class="display-4 fw-bold mt-3">Grow smarter.<br><span class="text-harvest">Harvest better.</span></h1>
+      <p class="lead mt-3">Crop and livestock health awareness, farm records, trusted farming knowledge and a marketplace — in one place.</p>
+      <div class="d-flex gap-2 flex-wrap mt-4">
+        {% if current_subscription %}
+        <a class="btn btn-harvest btn-lg" href="{% url 'core:dashboard' %}">Go to dashboard</a>
+        {% elif user.is_authenticated %}
+        <a class="btn btn-harvest btn-lg" href="{% url 'subscriptions:plans' %}">Start free trial</a>
+        {% else %}
+        <a class="btn btn-harvest btn-lg" href="{% url 'accounts:register' %}">Start free trial</a>
+        {% endif %}
+        <a class="btn btn-outline-light btn-lg" href="{% url 'marketplace:list' %}">Explore marketplace</a>
+      </div>
+      <p class="small mt-3 mb-0 opacity-75">
+        <i class="bi bi-info-circle me-1"></i>
+        Preliminary AI screening supports decisions; it does not replace agricultural or veterinary professionals.
+      </p>
+    </div>
+    <div class="col-lg-5 mt-4 mt-lg-0">
+      <div class="hero-stat">
+        <div class="d-flex justify-content-center gap-2 mb-3">
+  <img src="{% static 'images/cattle.jpeg' %}" alt="cattle" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+  <img src="{% static 'images/chicken.jpeg' %}" alt="chicken" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+  <img src="{% static 'images/corn.jpeg' %}" alt="corn" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+</div>
+        <h4>One hub for your farm</h4>
+        <p class="mb-0 opacity-90">Keep track of crops, livestock, sales and seasonal activities — in English or Chichewa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="fs-2" aria-hidden="true">📷</div>
+      <h5>Crop &amp; animal scanner</h5>
+      <p>Preliminary health screening with uncertainty safeguards and clear paths to expert help when needed.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="fs-2" aria-hidden="true">📒</div>
+      <h5>Farm record book</h5>
+      <p>Track planting, livestock, expenses, income and harvests so you can plan the next season with confidence.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-card">
+      <div class="fs-2" aria-hidden="true">🛒</div>
+      <h5>Marketplace</h5>
+      <p>List produce and livestock, reach buyers across Malawi, and grow your farm business safely.</p>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+  <h2 class="section-title mb-0">Explore the marketplace</h2>
+  <a href="{% url 'marketplace:list' %}" class="btn btn-sm btn-outline-success">View all listings</a>
+</div>
+
+<div class="row g-3">
+  {% for item in listings %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      {% if item.photo %}
+      <img src="{{ item.photo.url }}" class="card-img-top listing-photo" alt="{{ item.title }}">
+      {% else %}
+      <div class="placeholder-photo" style="height:190px;border-radius:0;font-size:3rem">🌾</div>
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ item.title }}</h5>
+        <p class="text-muted small mb-2">{{ item.district }} · {{ item.quantity }} {{ item.unit }}</p>
+        <strong class="text-success mb-3">MWK {{ item.price_mwk }}</strong>
+        <a href="{% url 'marketplace:detail' item.pk %}" class="btn btn-sm btn-outline-success mt-auto">View listing</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">🛒</div>
+      <p class="mb-2 fw-semibold">No listings yet</p>
+      <p class="mb-3 small">Farmer listings will appear here once published.</p>
+      {% if user.is_authenticated %}
+      <a class="btn btn-hub btn-sm" href="{% url 'marketplace:create' %}">Create a listing</a>
+      {% else %}
+      <a class="btn btn-hub btn-sm" href="{% url 'accounts:register' %}">Join to sell</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

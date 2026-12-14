@@ -1,0 +1,3 @@
+{% load i18n %}
+{% if url_pk %}{% url url_name url_pk as back_url %}{% elif url_name %}{% url url_name as back_url %}{% endif %}
+<a class="btn btn-outline-secondary btn-sm mb-3" href="{{ href|default:back_url }}"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{% trans label %}</a>

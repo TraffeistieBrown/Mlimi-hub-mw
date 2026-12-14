@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Packages | Mlimi Hub{% endblock %}
+{% block content %}
+{% if user.is_authenticated %}{% include 'includes/back_button.html' with url_name='core:dashboard' label='Back to dashboard' %}{% else %}{% include 'includes/back_button.html' with url_name='core:home' label='Back to home' %}{% endif %}
+<p class="eyebrow mb-2">Simple farmer packages</p>
+<h1 class="h2 mb-2">Choose the support your farm needs</h1>
+<p class="text-muted mb-4">Prices are managed by the Mlimi Hub administrator and shown in Malawi Kwacha (MWK).</p>
+
+<div class="row g-4">
+  {% for p in packages %}
+  <div class="col-md-4">
+    <div class="plan-card h-100 d-flex flex-column {% if p.code == 'COMPLETE' %}featured{% endif %}">
+      <h3>{{ p.name }}</h3>
+      {% if current_subscription and current_subscription.package_id == p.id and current_subscription.status != 'trial' %}
+      <span class="badge bg-success mb-2"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>Current package</span>
+      {% endif %}
+      <p class="text-muted small">{{ p.description }}</p>
+      <ul class="flex-grow-1">
+        <li>{% if p.code != 'SCAN' %}Marketplace and buyer replies{% else %}Focused scanner access{% endif %}</li>
+        <li>{% if p.code != 'SELL' %}Crop and livestock scanner{% else %}Listing &amp; sales tools{% endif %}</li>
+        {% if p.code == 'COMPLETE' %}
+        <li>Farm records and downloads</li>
+        <li>Weather and crop calendar</li>
+        <li>Knowledge library and early-warning map</li>
+        {% endif %}
+      </ul>
+      {% for price in prices %}
+        {% if price.package_id == p.id %}
+        <div class="d-flex justify-content-between align-items-center border-top py-2">
+          <span class="small">{{ price.get_duration_display }} · {{ price.days }} days</span>
+          <strong>MWK {{ price.price_mwk }}</strong>
+        </div>
+        {% if user.is_authenticated %}
+        <a class="btn btn-outline-success w-100 mt-2" href="{% url 'subscriptions:subscribe' price.id %}">Continue to payment</a>
+        {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if current_subscription and current_subscription.status != 'trial' %}
+<div class="alert alert-success mt-4" role="status">
+  <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+  You are using <strong>{{ current_subscription.package.name }}</strong> — valid until {{ current_subscription.end_date|date:'d M Y' }}. No trial is needed.
+</div>
+{% elif current_subscription %}
+<div class="alert alert-info mt-4" role="status">
+  <i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>
+  You are on your free trial until {{ current_subscription.end_date|date:'d M Y' }}. Choose a package below anytime to continue without interruption.
+</div>
+{% elif user.is_authenticated and not user.trial_used %}
+<form method="post" action="{% url 'subscriptions:trial_or_plans' %}" class="mt-4 p-3 rounded-3 border bg-white">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="trial">
+  <div class="d-flex flex-wrap align-items-center gap-3">
+    <button type="submit" class="btn btn-hub">Try first · 7-day trial</button>
+    <span class="small text-muted">3 scans, 1 listing and community read access. One trial per verified phone.</span>
+  </div>
+</form>
+{% elif user.is_authenticated %}
+<p class="small text-muted mt-4 mb-0">Your free trial has already been used. Choose a package above to continue.</p>
+{% else %}
+<div class="mt-4">
+  <a class="btn btn-hub" href="{% url 'accounts:register' %}">Register to choose a package</a>
+</div>
+{% endif %}
+
+<p class="small text-muted mt-4 mb-0">
+  <i class="bi bi-lock me-1"></i>
+  Payment activation requires verified PayChangu confirmation. A payment screenshot or browser return page never activates a package.
+</p>
+{% endblock %}

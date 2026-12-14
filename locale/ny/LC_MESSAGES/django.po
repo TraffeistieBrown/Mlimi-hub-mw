@@ -1,0 +1,681 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Mlimi Hub\n"
+"Language: ny\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Skip to main content"
+msgstr "Pitani ku zomwe zili pa tsamba"
+
+msgid "Main navigation"
+msgstr "Kuyenda kwazikulu"
+
+msgid "Toggle navigation"
+msgstr "Tsegulani kuyenda"
+
+msgid "Language"
+msgstr "Chiyankhulo"
+
+msgid "Marketplace"
+msgstr "Msika"
+
+msgid "Crops & Animals"
+msgstr "Zomera ndi Nyama"
+
+msgid "Weather"
+msgstr "Nyengo"
+
+msgid "Crop calendar"
+msgstr "Kalenda ya Zomera"
+
+msgid "Packages"
+msgstr "Mapaketi"
+
+msgid "About"
+msgstr "Zokhudza Ife"
+
+msgid "Dashboard"
+msgstr "Dashboardi"
+
+msgid "Login"
+msgstr "Lowani"
+
+msgid "Logout"
+msgstr "Tulukani"
+
+msgid "Join free"
+msgstr "Lemberani kwaulere"
+
+msgid "Explore"
+msgstr "Fufuzani"
+
+msgid "Important"
+msgstr "Zofunikira"
+
+msgid "Mlimi Hub — agricultural support for Malawian farmers: crop & livestock screening, farm records, marketplace and knowledge."
+msgstr "Mlimi Hub — chithandizo cha ulimi kwa alimi a Malawi: kuwunika zomera ndi ziweto, zolemba za famu, msika ndi chidziwitso."
+
+msgid "Smart farming tools for Malawian farmers — crop & livestock health awareness, records, marketplace and trusted knowledge."
+msgstr "Zida zanzeru za ulimi kwa alimi a Malawi — kuzindikira thanzi la zomera ndi ziweto, zolemba, msika ndi chidziwitso chodalirika."
+
+msgid "English & Chichewa · Built for Malawi"
+msgstr "Chingerezi ndi Chichewa · Yopangidwira Malawi"
+
+msgid "AI screening is preliminary decision support only. It does not replace qualified extension officers, veterinarians or laboratory diagnosis."
+msgstr "Kuwunika kwa AI ndi chithandizo choyambirira choganiza zokha. Sichilowedwa ndi akatswiri a ulimi, achipatala a ziweto kapena kuyesa kwa labo."
+
+msgid "Designed by Victory Lab"
+msgstr "Yopangidwa ndi Victory Lab"
+
+msgid "Designed for farmers in Malawi"
+msgstr "Yopangidwira alimi a Malawi"
+
+msgid "Showing weather for your device location."
+msgstr "Tikuwonetsa nyengo ya malo a chipangizo chanu."
+
+msgid "That location could not be used, so we are showing the default location below."
+msgstr "Malo amenewo sanathe kugwiritsidwa ntchito, tikuwonetsa malo osintha pansi."
+
+msgid "Showing weather for %(name)s (default)."
+msgstr "Tikuwonetsa nyengo ya %(name)s (yosasintha)."
+
+msgid "Use my location"
+msgstr "Gwiritsani Ntchito Malo Anga"
+
+msgid "Location is optional. Your phone, tablet or laptop will only ask for permission when you tap “Use my location”. You never need to type coordinates or a place name."
+msgstr "Malo ndi osasankha. Foni yanu, tablet kapena laputopu yanu idzafunsa chilolezo pokhapokha mukakankha “Gwiritsani Ntchito Malo Anga”. Simuyenera kulemba malo kapena dzina la malo."
+
+msgid "Weather is unavailable right now. Please check your connection and try again."
+msgstr "Nyengo sikapezeka pakali pano. Chonde onani kulumikizana kwanu ndikuyesanso."
+
+msgid "Farm weather"
+msgstr "Nyengo ya Famu"
+
+msgid "Feels like"
+msgstr "Kumamva ngati"
+
+msgid "Humidity"
+msgstr "Chinyezi"
+
+msgid "Wind"
+msgstr "Mphepo"
+
+msgid "Today in the fields"
+msgstr "Lero m'munda"
+
+msgid "No specific field hints for today."
+msgstr "Palibe malangizo apadera amunda lero."
+
+msgid "Forecast source: Open-Meteo (free weather API). Always follow local extension advice for decisions on your farm."
+msgstr "Gwero la nenerausiku: Open-Meteo (API yaulere ya nyengo). Nthawi zonse tsatirani malangizo a akatswiri a ulimi a m'dera lanu pamaganizo a famu yanu."
+
+msgid "7-day forecast"
+msgstr "Nenerausiku wa masiku 7"
+
+msgid "Rain chance"
+msgstr "Mwayi wa mvula"
+
+msgid "Open the crop calendar"
+msgstr "Tsegulani kalenda ya zomera"
+
+msgid "Rain is likely today. Consider delaying spraying and harvesting until conditions are dry and safe."
+msgstr "Mvula ikhoza kugwa lero. Ganizirani kuchedwetsa kupopera ndi kukolola mpaka nyengo itauma ndikukhala yotetezeka."
+
+msgid "Some rain is possible today. Plan watering and spraying around the expected change in weather."
+msgstr "Mvula ingagwe lero. Konzani kuthirira ndi kupopera molingana ndi kusintha kwa nyengo koyembekezeka."
+
+msgid "Dry conditions are expected today. A good day for field work such as weeding, inspecting crops and preparing land."
+msgstr "Nyengo yauma ikuyembekezeka lero. Ndiro tsiku labwino la ntchito za m'munda monga kupalira, kuyang'ana zomera ndi kukonzekera munda."
+
+msgid "Strong wind is expected. Secure light farm structures and avoid spraying in windy conditions."
+msgstr "Mphepo yamphamvu ikuyembekezeka. Sungani bwino nyumba zopepuka za famu musapopere panthawi ya mphepo yamphamvu."
+
+msgid "Humidity is high, which favours fungal disease. Inspect leaves closely and improve airflow around plants where you can."
+msgstr "Chinyezi chili chachikulu, chimene chimathandiza matenda a fungus. Yang'anani masamba bwino ndikulimbikitsa mphepo kuzungulira zomera pamene mungathe."
+
+msgid "Thunderstorms are expected. Avoid open-field work during lightning and keep livestock under safe shelter."
+msgstr "Mabingu amvula yamkuntho akuyembekezeka. Pewani kugwira ntchito kumunda panthawi ya mphenzi ndikusunga ziweto pamalo otetezeka."
+
+msgid "Seasonal activities for common Malawian crops. Activities in season this month (%(month)s) are highlighted first."
+msgstr "Ntchito za nyengo kwa zomera zofala za Malawi. Ntchito zomwe ziri munyengo mwezi uno (%(month)s) ziwonetsedwa koyamba."
+
+msgid "Adapt timings to your district, soil and the rains, and follow local extension advice."
+msgstr "Sinthani nthawi molingana ndi chigawo chanu, nthaka ndi mvula, nditsatirani malangizo a akatswiri a ulimi."
+
+msgid "Showing the standard national seasonal guide."
+msgstr "Tikuwonetsa kalenda yodziwika ya dziko lonse."
+
+msgid "In season this month — %(month)s"
+msgstr "Ziri munyengo mwezi uno — %(month)s"
+
+msgid "No listed activities are in season this month."
+msgstr "Palibe ntchito zomwe zili munyengo mwezi uno."
+
+msgid "Full seasonal guide"
+msgstr "Kalenda yonse ya nyengo"
+
+msgid "Crop"
+msgstr "Chomera"
+
+msgid "Activity"
+msgstr "Ntchito"
+
+msgid "Months"
+msgstr "Miyezi"
+
+msgid "District"
+msgstr "Chigawo"
+
+msgid "Notes"
+msgstr "Zolemba"
+
+msgid "Status"
+msgstr "Mkhalidwe"
+
+msgid "In season"
+msgstr "M'nyengo"
+
+msgid "Upcoming"
+msgstr "Ikubwera"
+
+msgid "No crop calendar entries yet."
+msgstr "Palibe zolembetsa za kalenda ya zomera."
+
+msgid "Check the weather"
+msgstr "Yang'anani nyengo"
+
+msgid "Farm Record Book"
+msgstr "Buku la Zolemba za Famu"
+
+msgid "Your crops, livestock, expenses, harvests, disease events and diary notes. Tap Edit to correct any record."
+msgstr "Zomera zanu, ziweto, ndalama, kukolola, matenda ndi zolemba za diary. Dinani Sinthani kukonza zolemba zilizonse."
+
+msgid "Add record"
+msgstr "Onjezani Zolemba"
+
+msgid "Crop record"
+msgstr "Zolemba za Chomera"
+
+msgid "Livestock record"
+msgstr "Zolemba za Ziweto"
+
+msgid "Expense / income"
+msgstr "Ndalama zotuluka / zolowa"
+
+msgid "Harvest stock"
+msgstr "Zokolola zosungidwa"
+
+msgid "Disease / pest event"
+msgstr "Matenda / chiwonongeko"
+
+msgid "Diary note"
+msgstr "Zolemba za Diary"
+
+msgid "Download my records"
+msgstr "Tsitsani Zolemba Zanga"
+
+msgid "Download as PDF"
+msgstr "Tsitsani ngati PDF"
+
+msgid "Download as CSV (ZIP)"
+msgstr "Tsitsani ngati CSV (ZIP)"
+
+msgid "Crop records"
+msgstr "Zolemba za Zomera"
+
+msgid "Field"
+msgstr "Munda"
+
+msgid "Planting"
+msgstr "Kubzala"
+
+msgid "Harvest"
+msgstr "Kukolola"
+
+msgid "Actions"
+msgstr "Zochita"
+
+msgid "Edit"
+msgstr "Sinthani"
+
+msgid "No crop records yet."
+msgstr "Palibe zolemba za zomera."
+
+msgid "Livestock"
+msgstr "Ziweto"
+
+msgid "No livestock records."
+msgstr "Palibe zolemba za ziweto."
+
+msgid "Expenses & income"
+msgstr "Ndalama zotuluka & zoloza"
+
+msgid "Total income"
+msgstr "Zoloza zonse"
+
+msgid "Total expenses"
+msgstr "Zotuluka zonse"
+
+msgid "No financial entries."
+msgstr "Palibe ndalama zolembedwa."
+
+msgid "No harvest stock records."
+msgstr "Palibe zokolola zosungidwa."
+
+msgid "Disease & pest events"
+msgstr "Matenda & chiwonongeko"
+
+msgid "No disease events recorded."
+msgstr "Palibe matenda olembedwa."
+
+msgid "Diary"
+msgstr "Diary"
+
+msgid "No diary notes."
+msgstr "Palibe zolemba za diary."
+
+msgid "Add"
+msgstr "Onjezani"
+
+msgid "Edit %(label)s"
+msgstr "Sinthani %(label)s"
+
+msgid "Add %(label)s"
+msgstr "Onjezani %(label)s"
+
+msgid "Save changes"
+msgstr "Sungani Kusintha"
+
+msgid "Save record"
+msgstr "Sungani Zolemba"
+
+msgid "Back to my records"
+msgstr "Bwererani ku Zolemba Zanga"
+
+msgid "Farm record saved."
+msgstr "Zolemba za famu zasungidwa."
+
+msgid "Farm record updated."
+msgstr "Zolemba za famu zasinthidwa."
+
+msgid "Unknown record type."
+msgstr "Mtundu wa zolemba wosadziwika."
+
+msgid "Health scanner"
+msgstr "Kuwunika kwa Thanzi"
+
+msgid "Crop & livestock health screening"
+msgstr "Kuwunika thanzi la zomera ndi ziweto"
+
+msgid "Take a clear photo in good natural light, upload an existing picture, or add a document (PDF, DOCX or TXT) describing the problem. Keep the subject in focus and avoid distant or blurry images."
+msgstr "Tengani chithunzi chomveka bwino mu kuwala kwabwino kwa dzuwa, tulutsani chithunzi chomwe chili kale, kapena onjezani fayilo (PDF, DOCX kapena TXT) yofotokoza vutolo. Sungani chinthucho pamalo omveka bwino musagwiritse ntchito zithunzi zakutali kapena zobwadalika."
+
+msgid "Important:"
+msgstr "Zofunikira:"
+
+msgid "AI results are preliminary decision support. Unclear, unsupported or low-confidence images must be treated as “Unable to determine”. No medicine or pesticide dosages are generated."
+msgstr "Zotsatira za AI ndi chithandizo choyambirira choganiza zokha. Zithunzi zomwe sizimveka bwino, zosathandizika kapena zotsika mtengo wa chidaliro ziyenera kuganizidwa ngati “Sizingadziwike”. Palibe mankhwala kapena kuchuluka kwa mankhwala omwe kumaperekedwa."
+
+msgid "Category"
+msgstr "Gulu"
+
+msgid "Crop or animal name"
+msgstr "Dzina la chomera kapena nyama"
+
+msgid "Photo or document"
+msgstr "Chithunzi kapena Fayilo"
+
+msgid "Take a photo"
+msgstr "Tengani Chithunzi"
+
+msgid "Upload photo or document"
+msgstr "Tulutsani Chithunzi kapena Fayilo"
+
+msgid "No file chosen yet. JPG, PNG, WebP photos or PDF/DOCX/TXT documents up to 10 MB."
+msgstr "Palibe fayilo yosankhidwa. Zithunzi za JPG, PNG, WebP kapena ma PDF/DOCX/TXT mpaka 10 MB."
+
+msgid "Device location (optional)"
+msgstr "Malo a Chipangizo (osasankha)"
+
+msgid "Remove location"
+msgstr "Chotsani Malo"
+
+msgid "Location is optional and is never asked for automatically. Only when you tap “Use my location” will your phone, tablet or laptop ask whether to share its current location. You never need to type a location."
+msgstr "Malo ndi osankha ndipo safunsidwa pokhapokha. Pokhapokha mukakankha “Gwiritsani Ntchito Malo Anga”, foni yanu, tablet kapena laputopu yanu idzafunsa ngati ingagawane malo ake omwe ali pano. Simuyenera kulemba malo."
+
+msgid "I agree to share this scan anonymously to improve the advisory model."
+msgstr "Ndikuvomereza kugawana kuwunika uku mosadziwika dzina langa kuti lizathandize kupititsa patsogolo njira yotupangira upangiri."
+
+msgid "Submit for screening"
+msgstr "Tumizani Kuti Kuwunikidwe"
+
+msgid "Your recent screenings"
+msgstr "Zowunikira Zanu Zaposachedwa"
+
+msgid "No scan history yet. Submit a clear photo to get started."
+msgstr "Palibe mbiri ya kuwunika. Tumizani chithunzi chomveka bwino kuti muyambe."
+
+msgid "Please add a photo (JPG, PNG or WebP) or a document (PDF, DOC, DOCX or TXT)."
+msgstr "Chonde onjezani chithunzi (JPG, PNG kapena WebP) kapena zolemba (PDF, DOC, DOCX kapena TXT)."
+
+msgid "That file is larger than 10 MB. Please choose a smaller photo or document."
+msgstr "Fayilo iyo ndi yaikulu kuposa 10 MB. Chonde sankhani chithunzi kapena fayilo yaying'ono."
+
+msgid "Screening result"
+msgstr "Zotsatira za Kuwunika"
+
+msgid "SCREENING RESULT"
+msgstr "ZOTSATIRA ZA KUWUNIKA"
+
+msgid "Finding:"
+msgstr "Zomwe zapezeka:"
+
+msgid "Confidence:"
+msgstr "Chidaliro:"
+
+msgid "Device location:"
+msgstr "Malo a chipangizo:"
+
+msgid "View submitted document"
+msgstr "Onani fayilo yatumizidwa"
+
+msgid "This is preliminary screening, not a confirmed diagnosis. Consult a qualified agricultural extension officer or veterinarian, especially if the condition is severe or worsening. Do not use a medicine or pesticide dosage based only on this result."
+msgstr "Iyi ndi kuwunika koyambirira, si matenda odziwika. Chonde anka katswiri wa ulimi kapena wa ziweto, makamaka ngati vutolo lili lalikulu kapena likukula. Musagwiritse ntchito mankhwala kapena kupopera mankhwala pogwiritsa ntchito zotsatira izi zokha."
+
+msgid "Ask an expert"
+msgstr "Funsani Katswiri"
+
+msgid "Track progress"
+msgstr "Tsatirani Kupita Patsogolo"
+
+msgid "Farm marketplace"
+msgstr "Msika wa Famu"
+
+msgid "Browse produce and livestock listings from farmers across Malawi."
+msgstr "Yang'anani zomera ndi ziweto kuchokera kwa alimi kudziko lonse la Malawi."
+
+msgid "Create listing"
+msgstr "Pangani Kugulitsa"
+
+msgid "Join to sell"
+msgstr "Lemberani Kuti Mugulitse"
+
+msgid "Search marketplace"
+msgstr "Fufuzani Msika"
+
+msgid "Search for maize, goats, tomatoes, a district or seller…"
+msgstr "Fufuzani chimanga, mbuzi, tomato, chigawo kapena wogulitsa…"
+
+msgid "Clear search"
+msgstr "Chotsani Kufufuza"
+
+msgid "Search"
+msgstr "Fufuzani"
+
+msgid "%(counter)s result for \"%(query)s\""
+msgid_plural "%(counter)s results for \"%(query)s\""
+msgstr[0] "Zotsatira %(counter)s za \"%(query)s\""
+msgstr[1] "Zotsatira %(counter)s za \"%(query)s\""
+
+msgid "View details"
+msgstr "Onani Zambiri"
+
+msgid "No results for"
+msgstr "Palibe zotsatira za"
+
+msgid "Try a different spelling, or search by crop, animal, district or seller name."
+msgstr "Yesetsani kalembedwe kosiyana, kapena fufuzani ndi chomera, nyama, chigawo kapena dzina la wogulitsa."
+
+msgid "No active listings yet"
+msgstr "Palibe zogulitsa zomwe zili pano"
+
+msgid "Be the first to list produce or livestock for buyers nearby."
+msgstr "Khalani oyamba kuyika zomera kapena ziweto kuti ogula a pafupi awapeze."
+
+msgid "Create a listing"
+msgstr "Pangani Kugulitsa"
+
+msgid "Crop & livestock catalogue"
+msgstr "Catalogue ya Zomera ndi Ziweto"
+
+msgid "Supported farm catalogue on the platform. A catalogue item is not automatically supported by the AI scanner."
+msgstr "Catalogue yothandizidwa ya famu pa nsanja. Chinthu cha catalogue sichithandizidwa ndi scanner ya AI yokhaokha."
+
+msgid "Crops"
+msgstr "Zomera"
+
+msgid "Animals"
+msgstr "Nyama"
+
+msgid "AI enabled"
+msgstr "AI yathandizidwa"
+
+msgid "Catalogue only"
+msgstr "Catalogue yokha"
+
+msgid "No crops in catalogue yet."
+msgstr "Palibe zomera mu catalogue."
+
+msgid "No animals in catalogue yet."
+msgstr "Palibe nyama mu catalogue."
+
+msgid "My profile"
+msgstr "Profile Yanga"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "Profile picture"
+msgstr "Chithunzi cha Profile"
+
+msgid "Edit profile"
+msgstr "Sinthani Profile"
+
+msgid "Personal information"
+msgstr "Zambiri Za Munthu"
+
+msgid "Full name"
+msgstr "Dzina la Zonse"
+
+msgid "Phone number"
+msgstr "Nambala ya Foni"
+
+msgid "Email"
+msgstr "Imelo"
+
+msgid "Date of birth"
+msgstr "Tsiku Lobadwa"
+
+msgid "Member since"
+msgstr "Member Kuyambira"
+
+msgid "Farm & location"
+msgstr "Famu & Malo"
+
+msgid "Farm name"
+msgstr "Dzina la Famu"
+
+msgid "Traditional authority"
+msgstr "Traditional Authority"
+
+msgid "Village"
+msgstr "Mudzi"
+
+msgid "Farm size"
+msgstr "Kukula kwa Famu"
+
+msgid "Device location"
+msgstr "Malo a Chipangizo"
+
+msgid "My package"
+msgstr "Mapaketi Anga"
+
+msgid "Valid until"
+msgstr "Yomwe Imathera"
+
+msgid "Scans per month"
+msgstr "Ma Scan Pamwezi"
+
+msgid "No active package. Choose a Mlimi Hub package to use scanner, records, marketplace and more."
+msgstr "Palibe mapaketi omwe akugwira ntchito. Sankhani mapaketi a Mlimi Hub kuti mugwiritse ntchito scanner, zolemba, msika ndi zina."
+
+msgid "View packages"
+msgstr "Yang'anani Mapaketi"
+
+msgid "My farm at a glance"
+msgstr "Famu Yanga Mwachidule"
+
+msgid "Marketplace listings"
+msgstr "Zogulitsa za Msika"
+
+msgid "Main crops"
+msgstr "Zomera Zazikulu"
+
+msgid "Main livestock"
+msgstr "Ziweto Zazikulu"
+
+msgid "Profile updated."
+msgstr "Profile yasinthidwa."
+
+msgid "Update your personal information, profile picture, farm details and location. Your phone number is your login ID and cannot be changed here."
+msgstr "Sinthani zambiri zanu, chithunzi cha profile, zambiri za famu ndi malo anu. Nambala yanu ya foni ndi ID yanu yolowera ndipo sungathe kusintha pano."
+
+msgid "Save profile"
+msgstr "Sungani Profile"
+
+msgid "Cancel"
+msgstr "Lekani"
+
+msgid "Saved device location: %(lat)s, %(lng)s."
+msgstr "Malo osungidwa a chipangizo: %(lat)s, %(lng)s."
+
+msgid "No device location saved yet. Only when you tap “Use my location” will your device ask for permission — you never need to type coordinates."
+msgstr "Palibe malo a chipangizo osungidwa. Pokhapokha mukakankha “Gwiritsani Ntchito Malo Anga” chipangizo chanu chidzafunsa chilolezo — simuyenera kulemba malo."
+
+msgid "Back to dashboard"
+msgstr "Bwererani ku Dashboardi"
+
+msgid "Back to home"
+msgstr "Bwererani ku Khomo"
+
+msgid "Back to marketplace"
+msgstr "Bwererani ku Msika"
+
+msgid "Back to scanner"
+msgstr "Bwererani ku Scanner"
+
+msgid "Back to result"
+msgstr "Bwererani ku Zotsatira"
+
+msgid "Back to profile"
+msgstr "Bwererani ku Profile"
+
+msgid "Back to register"
+msgstr "Bwererani ku Kulembetsa"
+
+msgid "Data: Open-Meteo (free weather API)"
+msgstr "Zambiri: Open-Meteo (API yaulere ya nyengo)"
+
+msgid "No active package"
+msgstr "Palibe mapaketi ogwira ntchito"
+
+msgid "Days remaining"
+msgstr "Masiku otsala"
+
+msgid "Use a square photo for the clearest result. It appears next to your name across Mlimi Hub."
+msgstr "Gwiritsani ntchito chithunzi cha square kuti chiwoneke bwino. Chidzawoneka pafupi ndi dzina lanu ku Mlimi Hub konse."
+
+msgid "Hold Ctrl/Cmd to choose more than one."
+msgstr "Hold Ctrl/Cmd kusankha zopitilira izi."
+
+msgid "Welcome back"
+msgstr "Moni Bwererani"
+
+msgid "Sign in with your phone number or email to continue."
+msgstr "Lowani ndi nambala yanu ya foni kapena imelo kuti mupitilize."
+
+msgid "New to Mlimi Hub?"
+msgstr "Watsopano ku Mlimi Hub?"
+
+msgid "Create an account"
+msgstr "Pangani Akaunti"
+
+msgid "Create account"
+msgstr "Pangani Akaunti"
+
+msgid "Join Mlimi Hub"
+msgstr "Lowani ku Mlimi Hub"
+
+msgid "Create your farmer account. We will verify your phone number next."
+msgstr "Pangani akaunti yanu ya ulimi. Tidzaonetsetsa nambala yanu ya foni pambuyo pake."
+
+msgid "Password: 8–64 characters, letters, numbers and symbols. Strong passwords are at least 12 characters."
+msgstr "Password: zilembo 8–64, zilembo, manambala ndi zizindikiro. Ma password amphamvu ndi oposa zilembo 12."
+
+msgid "Create account & verify phone"
+msgstr "Pangani Akaunti & Onetsetsani Foni"
+
+msgid "Already have an account?"
+msgstr "Muli ndi akaunti kale?"
+
+msgid "By registering you confirm that you have read the Terms and Privacy Notice. Keep your phone number secure."
+msgstr "Polembera mumatsimikizira kuti mwalemba Terms ndi Privacy Notice. Sungani nambala yanu ya foni mosamala."
+
+msgid "Verify phone"
+msgstr "Onetsetsani Foni"
+
+msgid "Verify your phone"
+msgstr "Onetsetsani Foni Yanu"
+
+msgid "Enter the six-digit code sent to <strong>%(phone)s</strong>. Codes expire after five minutes."
+msgstr "Lowetsani code ya manambala asanu ndi limodzi yatumizidwa ku <strong>%(phone)s</strong>. Ma code amatha pakatha mphindi zisanu."
+
+msgid "Verification code"
+msgstr "Code Yoyang'anira"
+
+msgid "Verify"
+msgstr "Onetsetsani"
+
+msgid "Maximum 10 OTPs per phone number per day across all channels."
+msgstr "Ma OTP mpaka 10 pa nambala imodzi ya foni pa tsiku pamanjira onse olumikizirana."
+
+msgid "Sign out"
+msgstr "Tulukani"
+
+msgid "Sign out of Mlimi Hub?"
+msgstr "Tulukani ku Mlimi Hub?"
+
+msgid "You will need to sign in again with your phone number. Your farm records, listings and scans stay saved on your account."
+msgstr "Mudzayenera kulowanso ndi nambala yanu ya foni. Zolemba zanu za famu, zogulitsa ndi ma scan zidzakhala zosungidwa pa akaunti yanu."
+
+msgid "Stay logged in"
+msgstr "Khalani Walowetsedwa"
+
+msgid "You are not signed in right now."
+msgstr "Simuwalowetsedwa pakali pano."
+
+msgid "Farming, made smarter."
+msgstr "Ulimi, wopangidwa wanzeru."
+
+msgid "One hub for your farm — screen crops and livestock, keep records, track the weather and sell your produce."
+msgstr "Hub imodzi ya famu yanu — yang'anani zomera ndi ziweto, sungani zolemba, tsatirani nyengo ndikumagulitsa zomera zanu."
+
+msgid "Farm records, expenses and downloads"
+msgstr "Zolemba za famu, ndalama zotuluka ndi kutsitsa"
+
+msgid "Weather and crop calendar"
+msgstr "Nyengo ndi kalenda ya zomera"
+
+msgid "Marketplace for produce and livestock"
+msgstr "Msika wa zomera ndi ziweto"
+
+msgid "Protected sign-in. Never share your password with anyone."
+msgstr "Kulowa kotetezedwa. Musagawane password yanu ndi aliyense."
+
+msgid "Signed in as"
+msgstr "Walowetsedwa ngati"
+
+msgid "Signing out helps protect your account on shared devices."
+msgstr "Kutuluka kumathandiza kuteteza akaunti yanu pa zipangizo zogawana."

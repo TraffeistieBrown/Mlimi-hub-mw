@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ item.subject_name }} | {% trans 'Screening result' %}{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='scanner:scan' label='Back to scanner' %}
+<div class="auth-card wide">
+  <p class="eyebrow">{% trans 'SCREENING RESULT' %} · {{ item.created_at }}</p>
+  <h1 class="h2">{{ item.subject_name }}</h1>
+  {% if item.image %}
+    {% if item.is_document %}
+    <p><a class="btn btn-outline-success" href="{{ item.image.url }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-text me-1" aria-hidden="true"></i>{% trans 'View submitted document' %}</a></p>
+    {% else %}
+    <img src="{{ item.image.url }}" class="img-fluid rounded mb-3" style="max-height:320px" alt="{{ item.subject_name }}">
+    {% endif %}
+  {% endif %}
+  <h2 class="h4">{{ item.get_status_display }}</h2>
+  <p><strong>{% trans 'Finding:' %}</strong> {{ item.predicted_label }}</p>
+  <p><strong>{% trans 'Confidence:' %}</strong> {{ item.confidence|floatformat:2 }}</p>
+  {% if item.has_device_location %}
+  <p><i class="bi bi-geo-alt me-1" aria-hidden="true"></i><strong>{% trans 'Device location:' %}</strong> {{ item.latitude }}, {{ item.longitude }}{% if item.location_accuracy_m %} (±{{ item.location_accuracy_m|floatformat:0 }} m){% endif %}</p>
+  {% endif %}
+  <p>{{ item.guidance_text }}</p>
+  <div class="alert alert-warning">{% trans 'This is preliminary screening, not a confirmed diagnosis. Consult a qualified agricultural extension officer or veterinarian, especially if the condition is severe or worsening. Do not use a medicine or pesticide dosage based only on this result.' %}</div>
+  <a class="btn btn-outline-success" href="{% url 'scanner:ask_expert' item.pk %}">{% trans 'Ask an expert' %}</a>
+  <a class="btn btn-outline-secondary" href="{% url 'scanner:progress' item.pk %}">{% trans 'Track progress' %}</a>
+</div>
+{% endblock %}

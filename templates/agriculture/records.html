@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Farm Record Book' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='core:dashboard' label='Back to dashboard' %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-2">
+  <div>
+    <h1 class="h2 mb-1">{% trans 'Farm Record Book' %}</h1>
+    <p class="text-muted mb-0">{% trans 'Your crops, livestock, expenses, harvests, disease events and diary notes. Tap Edit to correct any record.' %}</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <div class="dropdown">
+      <button class="btn btn-hub dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">{% trans 'Add record' %}</button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'crop' %}">{% trans 'Crop record' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'animal' %}">{% trans 'Livestock record' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'finance' %}">{% trans 'Expense / income' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'harvest' %}">{% trans 'Harvest stock' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'disease' %}">{% trans 'Disease / pest event' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:add_record' 'note' %}">{% trans 'Diary note' %}</a></li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-download me-1" aria-hidden="true"></i>{% trans 'Download my records' %}</button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="{% url 'agriculture:download_records_pdf' %}">{% trans 'Download as PDF' %}</a></li>
+        <li><a class="dropdown-item" href="{% url 'agriculture:download_records_csv' %}">{% trans 'Download as CSV (ZIP)' %}</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h3 class="h5 mt-4">{% trans 'Crop records' %}</h3>
+<div class="table-responsive"><table class="table align-middle bg-white">
+  <tr><th>{% trans 'Crop' %}</th><th>{% trans 'Field' %}</th><th>{% trans 'Planting' %}</th><th>{% trans 'Harvest' %}</th><th>{% trans 'Actions' %}</th></tr>
+  {% for x in crops %}
+  <tr><td>{{ x.crop }}<br><small class="text-muted">{{ x.variety }}</small></td><td>{{ x.field_name }}</td><td>{{ x.planting_date|default:'—' }}</td><td>{{ x.quantity_harvested|default:'—' }} {{ x.unit }}</td>
+  <td><a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'crop' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a></td></tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">{% trans 'No crop records yet.' %}</td></tr>{% endfor %}
+</table></div>
+
+<h3 class="h5 mt-4">{% trans 'Livestock' %}</h3>
+<ul class="list-group">
+  {% for x in animals %}
+  <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+    <span>{{ x.species }} · {{ x.quantity }} · {{ x.breed }}</span>
+    <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'animal' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a>
+  </li>
+  {% empty %}<li class="list-group-item text-muted">{% trans 'No livestock records.' %}</li>{% endfor %}
+</ul>
+
+<h3 class="h5 mt-4">{% trans 'Expenses & income' %}</h3>
+<p class="text-muted small mb-2">{% trans 'Total income' %}: <strong>MWK {{ total_income }}</strong> · {% trans 'Total expenses' %}: <strong>MWK {{ total_expense }}</strong></p>
+<ul class="list-group">
+  {% for x in finance %}
+  <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+    <span>{{ x.transaction_date }} · {{ x.get_kind_display }} · {{ x.category }} · MWK {{ x.amount_mwk }}</span>
+    <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'finance' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a>
+  </li>
+  {% empty %}<li class="list-group-item text-muted">{% trans 'No financial entries.' %}</li>{% endfor %}
+</ul>
+
+<h3 class="h5 mt-4">{% trans 'Harvest stock' %}</h3>
+<ul class="list-group">
+  {% for x in harvests %}
+  <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+    <span>{{ x.crop }} · {{ x.quantity }} {{ x.unit }} · {{ x.storage_location }}</span>
+    <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'harvest' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a>
+  </li>
+  {% empty %}<li class="list-group-item text-muted">{% trans 'No harvest stock records.' %}</li>{% endfor %}
+</ul>
+
+<h3 class="h5 mt-4">{% trans 'Disease & pest events' %}</h3>
+<ul class="list-group">
+  {% for x in diseases %}
+  <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+    <span>{{ x.event_date }} · {{ x.subject_name }} · {{ x.symptoms|truncatechars:80 }}</span>
+    <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'disease' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a>
+  </li>
+  {% empty %}<li class="list-group-item text-muted">{% trans 'No disease events recorded.' %}</li>{% endfor %}
+</ul>
+
+<h3 class="h5 mt-4">{% trans 'Diary' %}</h3>
+<ul class="list-group">
+  {% for x in notes %}
+  <li class="list-group-item d-flex justify-content-between align-items-start gap-2">
+    <span><strong>{{ x.title }}</strong><br>{{ x.body }}</span>
+    <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:edit_record' 'note' x.pk %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% trans 'Edit' %}</a>
+  </li>
+  {% empty %}<li class="list-group-item text-muted">{% trans 'No diary notes.' %}</li>{% endfor %}
+</ul>
+{% endblock %}

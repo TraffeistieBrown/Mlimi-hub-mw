@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+{% block title %}{% trans 'Edit profile' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='accounts:profile' label='Back to profile' %}
+
+<div class="profile-cover p-4 p-md-5 mb-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+    <div class="text-center text-md-start flex-shrink-0">
+      {% if user.photo %}
+      <img id="profile-photo-preview" src="{{ user.photo.url }}" class="profile-avatar-lg" alt="{% trans 'Profile picture' %}">
+      {% else %}
+      <span id="profile-photo-preview-wrap" class="profile-avatar-placeholder" aria-hidden="true"><i class="bi bi-person"></i></span>
+      <img id="profile-photo-preview" class="profile-avatar-lg d-none" alt="{% trans 'Profile picture' %}">
+      {% endif %}
+    </div>
+    <div>
+      <p class="small text-uppercase fw-bold mb-1" style="letter-spacing:.12em;color:var(--harvest)">{% trans 'My profile' %}</p>
+      <h1 class="h2 mb-1">{% trans 'Edit profile' %}</h1>
+      <p class="mb-0 opacity-90">{% trans 'Update your personal information, profile picture, farm details and location. Your phone number is your login ID and cannot be changed here.' %}</p>
+    </div>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {% if user_form.non_field_errors or farm_form.non_field_errors %}
+  <div class="alert alert-danger" role="alert">{{ user_form.non_field_errors }}{{ farm_form.non_field_errors }}</div>
+  {% endif %}
+
+  <section class="info-card mb-4" aria-labelledby="edit-personal-heading">
+    <h2 id="edit-personal-heading"><i class="bi bi-person me-2" aria-hidden="true"></i>{% trans 'Personal information' %}</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ user_form.full_name.id_for_label }}">{{ user_form.full_name.label }}</label>
+        {{ user_form.full_name }}{{ user_form.full_name.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ user_form.email.id_for_label }}">{{ user_form.email.label }}</label>
+        {{ user_form.email }}{{ user_form.email.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ user_form.date_of_birth.id_for_label }}">{{ user_form.date_of_birth.label }}</label>
+        {{ user_form.date_of_birth }}{{ user_form.date_of_birth.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ user_form.preferred_language.id_for_label }}">{{ user_form.preferred_language.label }}</label>
+        {{ user_form.preferred_language }}{{ user_form.preferred_language.errors }}
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="{{ user_form.photo.id_for_label }}"><i class="bi bi-camera me-1" aria-hidden="true"></i>{% trans 'Profile picture' %}</label>
+        {{ user_form.photo }}{{ user_form.photo.errors }}
+        <div class="form-text">{% trans 'Use a square photo for the clearest result. It appears next to your name across Mlimi Hub.' %}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card mb-4" aria-labelledby="edit-farm-heading">
+    <h2 id="edit-farm-heading"><i class="bi bi-house-door me-2" aria-hidden="true"></i>{% trans 'Farm & location' %}</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ farm_form.farm_name.id_for_label }}">{{ farm_form.farm_name.label }}</label>
+        {{ farm_form.farm_name }}{{ farm_form.farm_name.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ farm_form.farm_size_hectares.id_for_label }}">{{ farm_form.farm_size_hectares.label }}</label>
+        {{ farm_form.farm_size_hectares }}{{ farm_form.farm_size_hectares.errors }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="{{ farm_form.district.id_for_label }}">{{ farm_form.district.label }}</label>
+        {{ farm_form.district }}{{ farm_form.district.errors }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="{{ farm_form.traditional_authority.id_for_label }}">{{ farm_form.traditional_authority.label }}</label>
+        {{ farm_form.traditional_authority }}{{ farm_form.traditional_authority.errors }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="{{ farm_form.village.id_for_label }}">{{ farm_form.village.label }}</label>
+        {{ farm_form.village }}{{ farm_form.village.errors }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ farm_form.main_crops.id_for_label }}">{{ farm_form.main_crops.label }}</label>
+        {{ farm_form.main_crops }}{{ farm_form.main_crops.errors }}
+        <div class="form-text">{% trans 'Hold Ctrl/Cmd to choose more than one.' %}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold" for="{{ farm_form.main_livestock.id_for_label }}">{{ farm_form.main_livestock.label }}</label>
+        {{ farm_form.main_livestock }}{{ farm_form.main_livestock.errors }}
+        <div class="form-text">{% trans 'Hold Ctrl/Cmd to choose more than one.' %}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-card mb-4" aria-labelledby="edit-location-heading">
+    <h2 id="edit-location-heading"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{% trans 'Device location (optional)' %}</h2>
+    {{ farm_form.location_lat }}{{ farm_form.location_lng }}{{ farm_form.location_lat.errors }}{{ farm_form.location_lng.errors }}
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <p class="small text-muted mb-0" style="max-width:34rem" id="profile-location-status" role="status" aria-live="polite">
+        {% if profile_obj.location_lat %}
+          {% blocktrans with lat=profile_obj.location_lat lng=profile_obj.location_lng %}Saved device location: {{ lat }}, {{ lng }}.{% endblocktrans %}
+        {% else %}
+          {% trans 'No device location saved yet. Only when you tap “Use my location” will your device ask for permission — you never need to type coordinates.' %}
+        {% endif %}
+      </p>
+      <span class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-hub js-device-location"
+                data-lat-input="id_location_lat" data-lon-input="id_location_lng"
+                data-status="profile-location-status" data-clear=".js-clear-location">
+          <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{% trans 'Use my location' %}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary js-clear-location"
+                data-lat-input="id_location_lat" data-lon-input="id_location_lng"
+                data-status="profile-location-status">
+          {% trans 'Remove location' %}
+        </button>
+      </span>
+    </div>
+  </section>
+
+  <div class="sticky-save-bar d-flex justify-content-between align-items-center gap-3 flex-wrap">
+    <a class="btn btn-outline-secondary" href="{% url 'accounts:profile' %}"><i class="bi bi-x-lg me-1" aria-hidden="true"></i>{% trans 'Cancel' %}</a>
+    <button class="btn btn-hub px-4" type="submit"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{% trans 'Save profile' %}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/geolocation.js' %}?v=20261214-4"></script>
+<script>
+(function () {
+  var input = document.getElementById('profile-photo-input');
+  var preview = document.getElementById('profile-photo-preview');
+  var placeholder = document.getElementById('profile-photo-preview-wrap');
+  if (input && preview) {
+    input.addEventListener('change', function () {
+      if (!input.files || !input.files.length) return;
+      preview.src = URL.createObjectURL(input.files[0]);
+      preview.classList.remove('d-none');
+      if (placeholder) placeholder.classList.add('d-none');
+    });
+  }
+})();
+</script>
+{% endblock %}

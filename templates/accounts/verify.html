@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Verify phone' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='accounts:register' label='Back to register' %}
+<div class="auth-card shadow">
+  <div class="auth-brand-icon" aria-hidden="true"><i class="bi bi-phone-vibrate"></i></div>
+  <h1 class="h3 text-center mb-1">{% trans 'Verify your phone' %}</h1>
+  <p class="text-muted text-center mb-4">
+    {% blocktrans with phone=user.phone_number %}Enter the six-digit code sent to <strong>{{ phone }}</strong>. Codes expire after five minutes.{% endblocktrans %}
+  </p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label for="otp-code" class="form-label fw-semibold text-center d-block">{% trans 'Verification code' %}</label>
+    <input
+      id="otp-code"
+      class="form-control form-control-lg text-center mb-3"
+      name="code"
+      inputmode="numeric"
+      pattern="[0-9]{6}"
+      maxlength="6"
+      required
+      placeholder="------"
+      autocomplete="one-time-code"
+      aria-describedby="otp-help"
+    >
+    <button type="submit" class="btn btn-hub w-100 btn-lg"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>{% trans 'Verify' %}</button>
+  </form>
+  <p id="otp-help" class="small text-muted text-center mt-3 mb-0">
+    {% trans 'Maximum 10 OTPs per phone number per day across all channels.' %}
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'My profile' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='core:dashboard' label='Back to dashboard' %}
+
+<section class="profile-cover p-4 p-md-5 mb-4">
+  <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+    <div class="text-center text-md-start flex-shrink-0">
+      {% if user.photo %}
+      <img src="{{ user.photo.url }}" class="profile-avatar-lg" alt="{% trans 'Profile picture' %}">
+      {% else %}
+      <span class="profile-avatar-placeholder" aria-hidden="true"><i class="bi bi-person"></i></span>
+      {% endif %}
+    </div>
+    <div class="flex-grow-1 text-center text-md-start">
+      <p class="small text-uppercase fw-bold mb-1" style="letter-spacing:.12em;color:var(--harvest)">{% trans 'My profile' %}</p>
+      <h1 class="h2 mb-1">{{ user.full_name }}</h1>
+      <p class="mb-2 opacity-90"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ user.phone_number }}{% if user.email %} · <i class="bi bi-envelope me-1" aria-hidden="true"></i>{{ user.email }}{% endif %}</p>
+      <div class="d-flex gap-2 justify-content-center justify-content-md-start flex-wrap">
+        <span class="badge rounded-pill bg-light text-dark px-3 py-2">{{ user.get_role_display }}</span>
+        {% if subscription %}
+        <span class="badge rounded-pill bg-warning text-dark px-3 py-2"><i class="bi bi-award me-1" aria-hidden="true"></i>{{ subscription.package.name }} · {{ subscription.get_status_display }}</span>
+        {% else %}
+        <span class="badge rounded-pill bg-light text-dark px-3 py-2">{% trans 'No active package' %}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="text-center text-md-end flex-shrink-0">
+      <a class="btn btn-harvest btn-lg" href="{% url 'accounts:edit_profile' %}"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>{% trans 'Edit profile' %}</a>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 text-center mb-4">
+  <div class="col-6 col-lg-3"><div class="metric h-100"><span><i class="bi bi-flower1 me-1" aria-hidden="true"></i>{% trans 'Crop records' %}</span><strong>{{ crop_count }}</strong></div></div>
+  <div class="col-6 col-lg-3"><div class="metric h-100"><span><i class="bi bi-heart-pulse me-1" aria-hidden="true"></i>{% trans 'Livestock records' %}</span><strong>{{ animal_count }}</strong></div></div>
+  <div class="col-6 col-lg-3"><div class="metric h-100"><span><i class="bi bi-cart3 me-1" aria-hidden="true"></i>{% trans 'Marketplace listings' %}</span><strong>{{ listing_count }}</strong></div></div>
+  <div class="col-6 col-lg-3"><div class="metric h-100"><span><i class="bi bi-camera me-1" aria-hidden="true"></i>{% trans 'Your recent screenings' %}</span><strong>{{ scan_count }}</strong></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="info-card" aria-labelledby="profile-personal-heading">
+      <h2 id="profile-personal-heading"><i class="bi bi-person me-2" aria-hidden="true"></i>{% trans 'Personal information' %}</h2>
+      <dl class="mb-0">
+        <div class="info-row"><dt>{% trans 'Full name' %}</dt><dd>{{ user.full_name }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Phone number' %}</dt><dd>{{ user.phone_number }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Email' %}</dt><dd>{{ user.email|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Date of birth' %}</dt><dd>{{ user.date_of_birth|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Language' %}</dt><dd>{{ user.get_preferred_language_display }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Member since' %}</dt><dd>{{ user.date_joined|date:'d M Y' }}</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="info-card" aria-labelledby="profile-farm-heading">
+      <h2 id="profile-farm-heading"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{% trans 'Farm & location' %}</h2>
+      <dl class="mb-3">
+        <div class="info-row"><dt>{% trans 'Farm name' %}</dt><dd>{{ profile_obj.farm_name|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'District' %}</dt><dd>{{ profile_obj.district|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Traditional authority' %}</dt><dd>{{ profile_obj.traditional_authority|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Village' %}</dt><dd>{{ profile_obj.village|default:'—' }}</dd></div>
+        <div class="info-row"><dt>{% trans 'Farm size' %}</dt><dd>{% if profile_obj.farm_size_hectares %}{{ profile_obj.farm_size_hectares }} ha{% else %}—{% endif %}</dd></div>
+        <div class="info-row"><dt>{% trans 'Device location' %}</dt><dd>{% if profile_obj.location_lat %}{{ profile_obj.location_lat }}, {{ profile_obj.location_lng }}{% else %}—{% endif %}</dd></div>
+      </dl>
+      <p class="small text-muted mb-1 fw-semibold">{% trans 'Main crops' %}</p>
+      <p class="mb-2">
+        {% for c in profile_obj.main_crops.all %}<span class="badge bg-success-subtle text-success me-1 mb-1">{{ c.name }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}
+      </p>
+      <p class="small text-muted mb-1 fw-semibold">{% trans 'Main livestock' %}</p>
+      <p class="mb-0">
+        {% for a in profile_obj.main_livestock.all %}<span class="badge bg-success-subtle text-success me-1 mb-1">{{ a.name }}</span>{% empty %}<span class="text-muted">—</span>{% endfor %}
+      </p>
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="info-card package-card" aria-labelledby="profile-package-heading">
+      <h2 id="profile-package-heading"><i class="bi bi-award me-2" aria-hidden="true"></i>{% trans 'My package' %}</h2>
+      {% if subscription %}
+      <p class="display-6 mb-1 text-success fw-bold">{{ subscription.package.name }}</p>
+      <p class="text-muted small mb-3">{{ subscription.package.description }}</p>
+      <dl class="mb-3">
+        <div class="info-row"><dt>{% trans 'Status' %}</dt><dd><span class="badge bg-success-subtle text-success">{{ subscription.get_status_display }}</span></dd></div>
+        <div class="info-row"><dt>{% trans 'Valid until' %}</dt><dd>{{ subscription.end_date|date:'d M Y' }}</dd></div>
+        {% if days_remaining is not None %}
+        <div class="info-row"><dt>{% trans 'Days remaining' %}</dt><dd>{{ days_remaining }}</dd></div>
+        {% endif %}
+        <div class="info-row"><dt>{% trans 'Scans per month' %}</dt><dd>{{ subscription.package.monthly_scan_allowance }}</dd></div>
+      </dl>
+      {% else %}
+      <p class="text-muted">{% trans 'No active package. Choose a Mlimi Hub package to use scanner, records, marketplace and more.' %}</p>
+      {% endif %}
+      <a class="btn btn-hub w-100" href="{% url 'subscriptions:plans' %}"><i class="bi bi-award me-1" aria-hidden="true"></i>{% trans 'View packages' %}</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

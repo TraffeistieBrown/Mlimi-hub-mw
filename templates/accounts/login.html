@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Login' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='core:home' label='Back to home' %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="auth-shell-card">
+      <div class="row g-0">
+        <aside class="col-md-5 auth-side-panel p-4 p-lg-5 d-none d-md-flex flex-column">
+          <div class="d-flex align-items-center gap-2 mb-4">
+            <span class="fs-3" aria-hidden="true">🌱</span>
+            <strong class="fs-5">MLIMI HUB</strong>
+          </div>
+          <h2 class="h3 fw-bold mb-3">{% trans 'Farming, made smarter.' %}</h2>
+          <p class="opacity-90 mb-4">{% trans 'One hub for your farm — screen crops and livestock, keep records, track the weather and sell your produce.' %}</p>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="auth-feature"><i class="bi bi-camera" aria-hidden="true"></i><span>{% trans 'Crop & livestock health screening' %}</span></div>
+            <div class="auth-feature"><i class="bi bi-journal-text" aria-hidden="true"></i><span>{% trans 'Farm records, expenses and downloads' %}</span></div>
+            <div class="auth-feature"><i class="bi bi-cloud-sun" aria-hidden="true"></i><span>{% trans 'Weather and crop calendar' %}</span></div>
+            <div class="auth-feature"><i class="bi bi-cart3" aria-hidden="true"></i><span>{% trans 'Marketplace for produce and livestock' %}</span></div>
+          </div>
+          <p class="small opacity-75 mt-auto mb-0">{% trans 'English & Chichewa · Built for Malawi' %}</p>
+        </aside>
+
+        <div class="col-md-7 p-4 p-md-5">
+          <div class="auth-brand-icon d-md-none" aria-hidden="true"><i class="bi bi-phone"></i></div>
+          <h1 class="h3 mb-1">{% trans 'Welcome back' %}</h1>
+          <p class="text-muted mb-4">{% trans 'Sign in with your phone number or email to continue.' %}</p>
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>{{ form.non_field_errors }}</div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="id_username"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ form.username.label }}</label>
+              <input id="id_username" type="text" name="username" class="form-control form-control-lg" value="{{ form.username.value|default:'' }}" autocomplete="username" placeholder="e.g. +265 991 234 567" required>
+              {{ form.username.errors }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="id_password"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ form.password.label }}</label>
+              <input id="id_password" type="password" name="password" class="form-control form-control-lg" autocomplete="current-password" required>
+              {{ form.password.errors }}
+            </div>
+            <button type="submit" class="btn btn-hub w-100 btn-lg"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>{% trans 'Login' %}</button>
+          </form>
+
+          <p class="small text-muted text-center mt-3 mb-0"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>{% trans 'Protected sign-in. Never share your password with anyone.' %}</p>
+
+          <div class="auth-divider">{% trans 'New to Mlimi Hub?' %}</div>
+          <a class="btn btn-outline-success w-100" href="{% url 'accounts:register' %}"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>{% trans 'Create an account' %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

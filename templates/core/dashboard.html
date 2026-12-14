@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+{% block title %}Farmer Dashboard | Mlimi Hub{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+  <div>
+    <p class="eyebrow mb-1">Farmer workspace</p>
+    <h1 class="h2 mb-1">Welcome, {{ user.full_name }}</h1>
+    <p class="text-muted mb-0">Your farm at a glance — records, screenings and tools in one place.</p>
+  </div>
+  <span class="badge rounded-pill bg-success fs-6 px-3 py-2">
+    {{ subscription.package.name|default:'No active package' }}
+  </span>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="metric">
+      <span>Crop records</span>
+      <strong>{{ crop_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="metric">
+      <span>Livestock records</span>
+      <strong>{{ animal_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="metric">
+      <span>Health screenings</span>
+      <strong>{{ scan_count }}</strong>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="metric">
+      <span>Farm status</span>
+      <strong class="fs-5">
+        {% if subscription %}{{ subscription.status|title }}{% else %}Choose plan{% endif %}
+      </strong>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="feature-card h-100">
+      <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+        <h2 class="h5 mb-0"><i class="bi bi-cloud-sun me-1" aria-hidden="true"></i>{% trans 'Farm weather' %}</h2>
+        <button type="button" class="btn btn-sm btn-hub js-device-location" data-weather-refresh="{% url 'agriculture:weather' %}?" data-status="dashboard-location-status">
+          <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{% trans 'Use my location' %}
+        </button>
+      </div>
+      {% if weather %}
+      <div class="d-flex align-items-center gap-3 mt-3">
+        <span class="fs-1 text-success" aria-hidden="true"><i id="weather-icon" class="bi {{ weather.current.icon }}"></i></span>
+        <span>
+          <span class="display-6 fw-bold text-success" id="weather-temp">{{ weather.current.temperature }}°C</span>
+          <span class="d-block fw-semibold" id="weather-label">{{ weather.current.label }}</span>
+          <span class="text-muted small">{% trans 'Humidity' %} <span id="weather-humidity">{{ weather.current.humidity }}</span>% · {% trans 'Wind' %} <span id="weather-wind">{{ weather.current.wind_speed }}</span> km/h</span>
+        </span>
+      </div>
+      {% else %}
+      <p class="text-muted mt-3 mb-0">{% trans 'Weather is unavailable right now. Please check your connection and try again.' %}</p>
+      {% endif %}
+      {% if weather.daily %}
+      <div class="row g-2 mt-3 text-center" id="weather-daily" data-limit="3" data-variant="strip" data-card-class="col-4">
+        {% for day in weather.daily|slice:':3' %}
+        <div class="col-4">
+          <div class="border rounded-3 py-2 px-1 h-100">
+            <div class="small fw-semibold">{{ day.date }}</div>
+            <div class="fs-5" aria-hidden="true"><i class="bi {{ day.icon }}"></i></div>
+            <div class="small">{{ day.temperature_min }}°C – {{ day.temperature_max }}°C</div>
+            <div class="small text-muted">{% trans 'Rain chance' %}: {{ day.precipitation_probability|default:'—' }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="small text-muted mt-2 mb-0">{% trans 'Data: Open-Meteo (free weather API)' %}</p>
+      {% endif %}
+      <p class="small text-muted mt-2 mb-3" id="dashboard-location-status" role="status" aria-live="polite">{% trans 'Location is optional. Your phone, tablet or laptop will only ask for permission when you tap “Use my location”. You never need to type coordinates or a place name.' %}</p>
+      <a class="btn btn-sm btn-outline-success" href="{% url 'agriculture:weather' %}">{% trans 'Farm weather' %}</a>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="feature-card h-100">
+      <h2 class="h5 mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{% blocktrans with month=current_month_name %}In season this month — {{ month }}{% endblocktrans %}</h2>
+      {% if in_season %}
+      <ul class="list-group list-group-flush">
+        {% for row in in_season %}
+        <li class="list-group-item px-0 d-flex justify-content-between gap-2">
+          <span><strong>{{ row.crop }}</strong> — {{ row.activity }}</span>
+          <span class="badge bg-success-subtle text-success align-self-center">{{ row.months }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted mb-3">{% trans 'No listed activities are in season this month.' %}</p>
+      {% endif %}
+      <a class="btn btn-sm btn-outline-success mt-2" href="{% url 'agriculture:crop_calendar' %}">{% trans 'Open the crop calendar' %}</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Quick actions</h2>
+<div class="row g-3 mb-5">
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'scanner:scan' %}">
+      <span aria-hidden="true">📷</span>
+      <strong>Health scanner</strong>
+      <span>Screen a crop or animal</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'agriculture:records' %}">
+      <span aria-hidden="true">📒</span>
+      <strong>Farm record book</strong>
+      <span>Manage crops, livestock &amp; costs</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'agriculture:weather' %}">
+      <span aria-hidden="true">🌦️</span>
+      <strong>Farm weather</strong>
+      <span>Free forecast for your farm</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'agriculture:crop_calendar' %}">
+      <span aria-hidden="true">📅</span>
+      <strong>Crop calendar</strong>
+      <span>What is in season this month</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'marketplace:create' %}">
+      <span aria-hidden="true">🛒</span>
+      <strong>Create a listing</strong>
+      <span>Sell your farm produce</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'community:feed' %}">
+      <span aria-hidden="true">👩🏽‍🌾</span>
+      <strong>Farmer community</strong>
+      <span>Learn and share with others</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'knowledge:library' %}">
+      <span aria-hidden="true">📚</span>
+      <strong>Knowledge library</strong>
+      <span>Reviewed farm guidance</span>
+    </a>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <a class="action-card" href="{% url 'subscriptions:plans' %}">
+      <span aria-hidden="true">⭐</span>
+      <strong>Manage package</strong>
+      <span>Plans, renewals and upgrades</span>
+    </a>
+  </div>
+</div>
+
+<h2 class="section-title">Recent screening history</h2>
+<div class="list-group shadow-sm rounded-3 overflow-hidden">
+  {% for scan in recent_scans %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'scanner:detail' scan.pk %}">
+    <span>
+      <strong>{{ scan.subject_name }}</strong>
+      <span class="text-muted">· {{ scan.get_status_display }}</span>
+    </span>
+    <span class="text-muted small">{{ scan.created_at|date:'d M Y' }}</span>
+  </a>
+  {% empty %}
+  <div class="list-group-item text-muted py-4 text-center">
+    <span class="d-block mb-1" aria-hidden="true">📷</span>
+    No screenings yet. Start with the health scanner when you need a quick check.
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/geolocation.js' %}?v=20261214-4"></script>{% endblock %}

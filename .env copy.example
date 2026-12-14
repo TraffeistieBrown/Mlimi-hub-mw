@@ -1,0 +1,13 @@
+DJANGO_SECRET_KEY=replace-this-with-a-long-random-secret
+DEBUG=True
+ALLOWED_HOSTS=127.0.0.1,localhost
+DATABASE_URL=postgresql://mlimi_user:change-me@localhost:5432/mlimi_hub
+TIME_ZONE=Africa/Blantyre
+DEFAULT_FROM_EMAIL=noreply@mlimihub.mw
+# Configure a real provider before production. Never use console OTP outside development.
+OTP_PROVIDER=console
+PAYCHANGU_PUBLIC_KEY=
+PAYCHANGU_SECRET_KEY=
+PAYCHANGU_WEBHOOK_SECRET=
+WEATHER_API_KEY=
+AI_MODEL_PATH=

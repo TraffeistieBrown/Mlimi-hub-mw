@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans 'Crops & Animals' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='core:home' label='Back to home' %}
+<h1 class="h2 mb-1">{% trans 'Crop & livestock catalogue' %}</h1>
+<p class="text-muted mb-4">{% trans 'Supported farm catalogue on the platform. A catalogue item is not automatically supported by the AI scanner.' %}</p>
+
+<div class="mb-4">
+  <h2 class="h5 mb-3">{% trans 'Crops' %} <span class="badge bg-success-subtle text-success">{{ crops.count }}</span></h2>
+  <div class="catalogue-two-rows" aria-label="{% trans 'Crops' %}">
+    {% for c in crops %}
+    <div class="catalogue-item">
+      <strong>{{ c.name }}</strong>
+      <small>{{ c.scientific_name }} · {{ c.category }}</small>
+      {% if c.is_ai_supported %}
+      <span class="badge bg-success mt-1">{% trans 'AI enabled' %}</span>
+      {% else %}
+      <span class="badge bg-secondary mt-1">{% trans 'Catalogue only' %}</span>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p class="text-muted mb-0">{% trans 'No crops in catalogue yet.' %}</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="mb-4">
+  <h2 class="h5 mb-3">{% trans 'Animals' %} <span class="badge bg-success-subtle text-success">{{ animals.count }}</span></h2>
+  <div class="catalogue-two-rows" aria-label="{% trans 'Animals' %}">
+    {% for a in animals %}
+    <div class="catalogue-item">
+      <strong>{{ a.name }}</strong>
+      <small>{{ a.scientific_name }} · {{ a.category }}</small>
+      {% if a.is_ai_supported %}
+      <span class="badge bg-success mt-1">{% trans 'AI enabled' %}</span>
+      {% else %}
+      <span class="badge bg-secondary mt-1">{% trans 'Catalogue only' %}</span>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p class="text-muted mb-0">{% trans 'No animals in catalogue yet.' %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

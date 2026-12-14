@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+{% block title %}{% trans 'Health scanner' %} | Mlimi Hub{% endblock %}
+{% block content %}
+{% include 'includes/back_button.html' with url_name='core:dashboard' label='Back to dashboard' %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="auth-card wide m-0">
+      <h1 class="h3 mb-2">{% trans 'Crop & livestock health screening' %}</h1>
+      <p class="text-muted">{% trans 'Take a clear photo in good natural light, upload an existing picture, or add a document (PDF, DOCX or TXT) describing the problem. Keep the subject in focus and avoid distant or blurry images.' %}</p>
+      <div class="alert alert-warning small mb-3">
+        <strong>{% trans 'Important:' %}</strong> {% trans 'AI results are preliminary decision support. Unclear, unsupported or low-confidence images must be treated as “Unable to determine”. No medicine or pesticide dosages are generated.' %}
+      </div>
+
+      <form method="post" enctype="multipart/form-data" novalidate id="scan-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+
+        <p>
+          <label class="form-label fw-semibold" for="id_category">{% trans 'Category' %}</label>
+          {{ form.category }}
+          {{ form.category.errors }}
+        </p>
+        <p>
+          <label class="form-label fw-semibold" for="id_subject_name">{% trans 'Crop or animal name' %}</label>
+          {{ form.subject_name }}
+          {{ form.subject_name.errors }}
+        </p>
+
+        <div class="mb-3">
+          <span class="form-label fw-semibold d-block" id="scan-file-label">{% trans 'Photo or document' %}</span>
+          <div class="d-flex gap-2 flex-wrap" role="group" aria-labelledby="scan-file-label">
+            <label class="btn btn-hub" for="camera-input">
+              <i class="bi bi-camera me-1" aria-hidden="true"></i>{% trans 'Take a photo' %}
+            </label>
+            <label class="btn btn-outline-success" for="upload-input">
+              <i class="bi bi-upload me-1" aria-hidden="true"></i>{% trans 'Upload photo or document' %}
+            </label>
+          </div>
+          <input type="file" name="image" id="camera-input" class="d-none" accept="image/*" capture="environment" aria-describedby="chosen-file-help">
+          <input type="file" name="image" id="upload-input" class="d-none" accept="image/*,.pdf,.doc,.docx,.txt" aria-describedby="chosen-file-help">
+          <div class="small text-muted mt-2" id="chosen-file-help">
+            <span id="chosen-file-name">{% trans 'No file chosen yet. JPG, PNG, WebP photos or PDF/DOCX/TXT documents up to 10 MB.' %}</span>
+          </div>
+          <img id="scan-preview" class="img-fluid rounded mt-2 d-none" alt="" style="max-height:240px">
+          {{ form.image.errors }}
+        </div>
+
+        <div class="mb-3 border rounded-3 p-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-semibold"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{% trans 'Device location (optional)' %}</span>
+            <span>
+              <button type="button" class="btn btn-sm btn-outline-success js-device-location"
+                      data-lat-input="scan-latitude" data-lon-input="scan-longitude"
+                      data-accuracy-input="scan-accuracy" data-status="scan-location-status"
+                      data-clear=".js-clear-location">
+                {% trans 'Use my location' %}
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary js-clear-location d-none"
+                      data-lat-input="scan-latitude" data-lon-input="scan-longitude"
+                      data-accuracy-input="scan-accuracy" data-status="scan-location-status">
+                {% trans 'Remove location' %}
+              </button>
+            </span>
+          </div>
+          <p class="small text-muted mb-0 mt-2" id="scan-location-status" role="status" aria-live="polite">
+            {% trans 'Location is optional and is never asked for automatically. Only when you tap “Use my location” will your phone, tablet or laptop ask whether to share its current location. You never need to type a location.' %}
+          </p>
+          <input type="hidden" name="latitude" id="scan-latitude">
+          <input type="hidden" name="longitude" id="scan-longitude">
+          <input type="hidden" name="location_accuracy_m" id="scan-accuracy">
+        </div>
+
+        <p>
+          {{ form.consent_for_aggregate }} <label for="id_consent_for_aggregate">{% trans 'I agree to share this scan anonymously to improve the advisory model.' %}</label>
+          {{ form.consent_for_aggregate.errors }}
+        </p>
+        <button type="submit" class="btn btn-hub w-100">{% trans 'Submit for screening' %}</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5 mb-3">{% trans 'Your recent screenings' %}</h2>
+    <div class="list-group shadow-sm rounded-3 overflow-hidden">
+      {% for x in history %}
+      <a class="list-group-item list-group-item-action" href="{% url 'scanner:detail' x.pk %}">
+        <strong>{{ x.subject_name }}</strong> · {{ x.get_status_display }}
+        <small class="d-block text-muted">{{ x.created_at }}</small>
+      </a>
+      {% empty %}
+      <div class="list-group-item text-muted text-center py-4">
+        {% trans 'No scan history yet. Submit a clear photo to get started.' %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/geolocation.js' %}?v=20261214-4"></script>
+<script>
+(function () {
+  var camera = document.getElementById('camera-input');
+  var upload = document.getElementById('upload-input');
+  var nameEl = document.getElementById('chosen-file-name');
+  var preview = document.getElementById('scan-preview');
+  function showChosen(input, other) {
+    if (!input.files || !input.files.length) return;
+    other.value = '';
+    var file = input.files[0];
+    nameEl.textContent = file.name;
+    if (file.type.indexOf('image/') === 0) {
+      preview.src = URL.createObjectURL(file);
+      preview.classList.remove('d-none');
+    } else {
+      preview.classList.add('d-none');
+    }
+  }
+  if (camera) camera.addEventListener('change', function () { showChosen(camera, upload); });
+  if (upload) upload.addEventListener('change', function () { showChosen(upload, camera); });
+})();
+</script>
+{% endblock %}

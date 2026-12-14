@@ -1,0 +1,11 @@
+{
+  "name": "Mlimi Hub",
+  "short_name": "Mlimi Hub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f3",
+  "theme_color": "#14532d",
+  "description": "Smart farming support for Malawian farmers — crop & livestock screening, records, marketplace and knowledge.",
+  "lang": "en",
+  "dir": "ltr"
+}
