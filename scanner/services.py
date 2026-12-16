@@ -4,6 +4,9 @@ import json
 import re
 import google.generativeai as genai
 from PIL import Image
+import logging
+
+logger = logging.getLogger(__name__)
 
 UNABLE = {'status': 'unable_to_determine', 'label': 'Unable to determine', 'confidence': 0.0,
           'model_version': 'none', 'advice': '', 'guidance': '', 'recommendation': ''}
@@ -42,6 +45,7 @@ def analyse_upload(file_path, category, subject_name):
     """
     api_key = getattr(settings, 'GEMINI_API_KEY', '') or os.getenv('GEMINI_API_KEY', '')
     if not api_key:
+        logger.error("GEMINI_API_KEY not configured")
         return _unable('AI model not configured - missing GEMINI_API_KEY')
 
     extension = os.path.splitext(file_path)[1].lower()
@@ -56,7 +60,8 @@ def analyse_upload(file_path, category, subject_name):
     elif extension in ('.docx', '.txt'):
         try:
             document_text = _extract_document_text(file_path, extension)[:12000]
-        except Exception:
+        except Exception as e:
+            logger.exception("Document text extraction failed")
             document_text = ''
         if not document_text.strip():
             return _unable('Unable to determine - no readable text was found in that document')
@@ -64,7 +69,12 @@ def analyse_upload(file_path, category, subject_name):
         return _unable('Unable to determine - unsupported file type')
 
     genai.configure(api_key=api_key)
-    models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
+    # Use current valid Gemini model names
+    models_to_try = [
+        "gemini-1.5-flash",
+        "gemini-1.5-flash-8b",
+        "gemini-1.5-pro",
+    ]
     last_error = ""
 
     for model_name in models_to_try:
@@ -111,12 +121,12 @@ def analyse_upload(file_path, category, subject_name):
                 }
             return {'status': 'complete', 'label': 'See guidance below', 'confidence': 0.65, 'model_version': model_name, 'advice': text, 'guidance': text, 'recommendation': text}
         except Exception as e:
-            last_error = str(e)[:100]
-            print(f"Model {model_name} failed: {last_error}, trying next...")
+            last_error = str(e)[:200]
+            logger.warning(f"Model {model_name} failed: {last_error}, trying next...")
             continue
 
-    err = f'Gemini error: {last_error}'
-    return _unable(err, err)
+    logger.error(f"All Gemini models failed: {last_error}")
+    return _unable(f'Gemini error: {last_error}', f'Gemini error: {last_error}')
 
 
 def analyse_image(image_path, category, subject_name):
