@@ -2,11 +2,24 @@ from django.conf import settings
 import os
 import json
 import re
-import google.generativeai as genai
-from PIL import Image
 import logging
 
 logger = logging.getLogger(__name__)
+
+# Try new google-genai package first, fall back to deprecated google-generativeai
+try:
+    from google import genai
+    from google.genai import types
+    GENAI_NEW = True
+except ImportError:
+    try:
+        import google.generativeai as genai_old
+        from PIL import Image
+        GENAI_NEW = False
+    except ImportError:
+        genai_old = None
+        Image = None
+        GENAI_NEW = False
 
 UNABLE = {'status': 'unable_to_determine', 'label': 'Unable to determine', 'confidence': 0.0,
           'model_version': 'none', 'advice': '', 'guidance': '', 'recommendation': ''}
@@ -68,7 +81,6 @@ def analyse_upload(file_path, category, subject_name):
     else:
         return _unable('Unable to determine - unsupported file type')
 
-    genai.configure(api_key=api_key)
     # Use current valid Gemini model names
     models_to_try = [
         "gemini-1.5-flash",
@@ -79,30 +91,68 @@ def analyse_upload(file_path, category, subject_name):
 
     for model_name in models_to_try:
         try:
-            model = genai.GenerativeModel(
-                model_name,
-                generation_config={"response_mime_type": "application/json"}
-            )
-            prompt = f"""You are an expert crop and livestock doctor in Malawi.
-            Category: {category}, Subject: {subject_name}.
-            """
-            if is_image:
-                prompt += "Look at this photo. Identify the disease, pest, or problem.\n"
-                content = [prompt, Image.open(file_path)]
-            elif pdf_data is not None:
-                prompt += "Read this PDF document about the crop or animal problem. Identify the disease, pest, or problem described.\n"
-                content = [prompt, {"mime_type": "application/pdf", "data": pdf_data}]
+            if GENAI_NEW:
+                # New google-genai SDK
+                client = genai.Client(api_key=api_key)
+                prompt = f"""You are an expert crop and livestock doctor in Malawi.
+                Category: {category}, Subject: {subject_name}.
+                """
+                if is_image:
+                    prompt += "Look at this photo. Identify the disease, pest, or problem.\n"
+                    from PIL import Image as PILImage
+                    img = PILImage.open(file_path)
+                    content = [prompt, img]
+                elif pdf_data is not None:
+                    prompt += "Read this PDF document about the crop or animal problem. Identify the disease, pest, or problem described.\n"
+                    content = [prompt, types.Part.from_bytes(data=pdf_data, mime_type='application/pdf')]
+                else:
+                    prompt += f"The farmer supplied this written description:\n<<< {document_text} >>>\nIdentify the disease, pest, or problem described.\n"
+                    content = [prompt]
+                prompt += """You MUST reply ONLY as JSON, no other text:
+                {"label": "Disease name or Healthy or Unable to determine", "confidence": 0.85, "advice": "Simple treatment in English and Chichewa, 2-3 sentences"}
+                If the crop looks healthy, label is "Healthy" with confidence 0.8.
+                Only use "Unable to determine" if the photo or document is completely unclear.
+                Do not give medicine or pesticide dosages.
+                """
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=content,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.1,
+                    )
+                )
+                text = response.text or ""
             else:
-                prompt += f"The farmer supplied this written description:\n<<< {document_text} >>>\nIdentify the disease, pest, or problem described.\n"
-                content = [prompt]
-            prompt += """You MUST reply ONLY as JSON, no other text:
-            {"label": "Disease name or Healthy or Unable to determine", "confidence": 0.85, "advice": "Simple treatment in English and Chichewa, 2-3 sentences"}
-            If the crop looks healthy, label is "Healthy" with confidence 0.8.
-            Only use "Unable to determine" if the photo or document is completely unclear.
-            Do not give medicine or pesticide dosages.
-            """
-            response = model.generate_content(content)
-            text = response.text or ""
+                # Old deprecated google-generativeai SDK
+                import google.generativeai as genai_old
+                from PIL import Image
+                genai_old.configure(api_key=api_key)
+                model = genai_old.GenerativeModel(
+                    model_name,
+                    generation_config={"response_mime_type": "application/json"}
+                )
+                prompt = f"""You are an expert crop and livestock doctor in Malawi.
+                Category: {category}, Subject: {subject_name}.
+                """
+                if is_image:
+                    prompt += "Look at this photo. Identify the disease, pest, or problem.\n"
+                    content = [prompt, Image.open(file_path)]
+                elif pdf_data is not None:
+                    prompt += "Read this PDF document about the crop or animal problem. Identify the disease, pest, or problem described.\n"
+                    content = [prompt, {"mime_type": "application/pdf", "data": pdf_data}]
+                else:
+                    prompt += f"The farmer supplied this written description:\n<<< {document_text} >>>\nIdentify the disease, pest, or problem described.\n"
+                    content = [prompt]
+                prompt += """You MUST reply ONLY as JSON, no other text:
+                {"label": "Disease name or Healthy or Unable to determine", "confidence": 0.85, "advice": "Simple treatment in English and Chichewa, 2-3 sentences"}
+                If the crop looks healthy, label is "Healthy" with confidence 0.8.
+                Only use "Unable to determine" if the photo or document is completely unclear.
+                Do not give medicine or pesticide dosages.
+                """
+                response = model.generate_content(content)
+                text = response.text or ""
+
             match = re.search(r'\{.*\}', text, re.DOTALL)
             if match:
                 data = json.loads(match.group(0))
