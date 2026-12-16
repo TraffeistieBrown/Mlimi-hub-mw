@@ -11,7 +11,7 @@ from .models import PackageDefinition, Subscription
 class TrialVisibilityTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        cls.package = PackageDefinition.objects.create(code='COMPLETE', name='Mlimi Complete', monthly_scan_allowance=30)
+        cls.package, _ = PackageDefinition.objects.get_or_create(code='COMPLETE', defaults={'name': 'Mlimi Complete', 'monthly_scan_allowance': 30})
 
     def make_user(self, phone, **kwargs):
         return get_user_model().objects.create_user(phone_number=phone, password='FarmStrong123!', full_name='Package Farmer', **kwargs)
