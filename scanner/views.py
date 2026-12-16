@@ -58,7 +58,8 @@ def scan(request):
 
         # SAFE version - uses .get() so it NEVER crashes with KeyError
         obj.status = result.get('status', 'unable_to_determine')
-        obj.predicted_label = result.get('label', 'Unable to determine')
+        label = result.get('label', 'Unable to determine')
+        obj.predicted_label = label[:150] if label else 'Unable to determine'
         obj.confidence = result.get('confidence', 0.0)
         obj.model_version = result.get('model_version', 'gemini-1.5-flash')
         obj.guidance_text = result.get('guidance', result.get('advice', result.get('recommendation', '')))
