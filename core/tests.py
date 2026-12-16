@@ -91,6 +91,11 @@ class DashboardWeatherCalendarTests(TestCase):
 class BackButtonTests(TestCase):
     def setUp(self):
         self.user = get_user_model().objects.create_user(phone_number='+265998888888', password='FarmStrong123!', full_name='Back Farmer')
+        from subscriptions.models import PackageDefinition, Subscription
+        from django.utils import timezone
+        from datetime import timedelta
+        package = PackageDefinition.objects.create(code='COMPLETE', name='Mlimi Complete', monthly_scan_allowance=30, is_active=True)
+        Subscription.objects.create(user=self.user, package=package, duration='trial', start_date=timezone.now(), end_date=timezone.now() + timedelta(days=7), status='trial')
         self.client.force_login(self.user)
 
     def test_catalogue_back_to_home(self):

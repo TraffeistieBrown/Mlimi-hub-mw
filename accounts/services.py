@@ -1,11 +1,15 @@
-import hashlib, secrets
+import hashlib, secrets, logging
 from datetime import timedelta
 from django.conf import settings
 from django.core.mail import send_mail
 from django.db import transaction
 from django.utils import timezone
 from .models import OtpRequestLog, OtpCode
+
+logger = logging.getLogger(__name__)
+
 class OtpLimitError(Exception): pass
+
 @transaction.atomic
 def issue_otp(phone, channel, purpose, ip=None, email=None):
     now=timezone.localtime(); start=now.replace(hour=0,minute=0,second=0,microsecond=0); end=start+timedelta(days=1)
@@ -16,7 +20,20 @@ def issue_otp(phone, channel, purpose, ip=None, email=None):
     OtpCode.objects.create(phone_number=phone,code_hash=hashlib.sha256(code.encode()).hexdigest(),purpose=purpose,expires_at=now+timedelta(minutes=5))
     # Console/email are development adapters. Wire approved SMS and WhatsApp providers before production.
     if channel=='email' and email:
-        send_mail('Your Mlimi Hub verification code', f'Your code is {code}.', settings.DEFAULT_FROM_EMAIL, [email], fail_silently=True)
+        try:
+            send_mail(
+                'Your Mlimi Hub verification code',
+                f'Your code is {code}. It expires in 5 minutes.',
+                settings.DEFAULT_FROM_EMAIL,
+                [email],
+                fail_silently=False
+            )
+            logger.info(f"OTP email sent to {email}")
+        except Exception as e:
+            logger.error(f"Failed to send OTP email to {email}: {e}")
+            log.was_sent = False
+            log.save(update_fields=['was_sent'])
+            raise RuntimeError('Failed to send verification email. Please check your email settings or try again later.')
         print(f"[OTP] email={email} code={code}", flush=True)
     elif settings.DEBUG and settings.OTP_PROVIDER=='console': print(f'[MLIMI HUB DEV OTP] {phone}: {code}')
     else: raise RuntimeError('OTP provider is not configured. Contact the system administrator.')

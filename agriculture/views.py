@@ -91,6 +91,7 @@ def download_records_pdf(request):
 
 
 @login_required
+@require_feature('weather')
 def weather(request):
     latitude, longitude, source = parse_coordinates(request.GET)
     wants_json = request.GET.get('format') == 'json' or request.headers.get('X-Requested-With') == 'XMLHttpRequest'
@@ -126,6 +127,7 @@ def weather(request):
 
 
 @login_required
+@require_feature('calendar')
 def crop_calendar(request):
     from django.utils.translation import get_language
     from .season import calendar_rows

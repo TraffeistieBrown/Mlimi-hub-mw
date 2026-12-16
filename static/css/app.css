@@ -11,6 +11,119 @@
   --radius: 1rem;
   --shadow: 0 8px 30px rgba(20, 83, 45, 0.08);
   --shadow-hover: 0 12px 36px rgba(20, 83, 45, 0.14);
+  --navbar-bg: linear-gradient(135deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  --profile-cover-bg: linear-gradient(135deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  --auth-side-bg: radial-gradient(ellipse at 85% 15%, rgba(232, 163, 23, 0.22), transparent 55%), linear-gradient(160deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  --hero-bg: linear-gradient(145deg, #0f3d22 0%, var(--forest) 40%, #1e6b38 100%);
+  --hero-overlay: radial-gradient(ellipse at 80% 20%, rgba(232, 163, 23, 0.15), transparent 50%);
+  --feature-card-bg: var(--card);
+  --feature-card-border: var(--border);
+  --metric-bg: var(--card);
+  --metric-border: var(--border);
+  --action-card-bg: var(--card);
+  --action-card-border: var(--border);
+  --auth-card-bg: var(--card);
+  --auth-card-border: var(--border);
+  --plan-card-bg: var(--card);
+  --plan-card-border: var(--border);
+  --catalogue-item-bg: var(--card);
+  --catalogue-item-border: var(--border);
+  --card-bg: var(--card);
+  --card-border: var(--border);
+  --empty-state-bg: var(--card);
+  --empty-state-border: var(--border);
+  --list-group-border: var(--border);
+  --list-group-hover: #f0f5ef;
+  --footer-bg: #0d2818;
+  --footer-text: #e6f0e7;
+  --footer-link: #c8dcc9;
+  --lang-switch-bg: rgba(255, 255, 255, 0.15);
+  --lang-switch-border: rgba(255, 255, 255, 0.3);
+  --lang-switch-text: #fff;
+  --lang-switch-option-bg: #fff;
+  --lang-switch-option-text: #212529;
+  --sticky-save-bg: rgba(255, 255, 255, 0.96);
+  --sticky-save-border: var(--border);
+  --sticky-save-shadow: 0 -4px 20px rgba(20, 83, 45, 0.10);
+  --profile-avatar-border: rgba(255, 255, 255, 0.65);
+  --auth-identity-border: var(--border);
+  --auth-identity-placeholder-bg: #eef6ee;
+  --auth-identity-placeholder-text: var(--leaf);
+  --user-chip-bg: rgba(255, 255, 255, 0.12);
+  --password-meter-bg: #e9ecef;
+  --password-meter-weak: #dc3545;
+  --password-meter-medium: #d69e18;
+  --password-meter-strong: #198754;
+  --package-card-border: var(--leaf);
+  --package-card-bg: linear-gradient(160deg, #ffffff 60%, #eef6ee 100%);
+  --featured-plan-border: var(--leaf);
+  --featured-plan-shadow: 0 8px 28px rgba(36, 107, 48, 0.18);
+  --featured-plan-badge-bg: var(--leaf);
+  --featured-plan-badge-text: #fff;
+  --placeholder-photo-bg: linear-gradient(145deg, #e8efe5, #d4e0d2);
+  --placeholder-photo-text: var(--muted);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --forest: #2e7d32;
+  --leaf: #4caf50;
+  --harvest: #ffb300;
+  --harvest-dark: #ffa000;
+  --ink: #e8f5e9;
+  --muted: #a5d6a7;
+  --surface: #121212;
+  --card: #1e1e1e;
+  --border: #333333;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.5);
+  --navbar-bg: linear-gradient(135deg, #0d2818 0%, #14532d 55%, #1b5e20 100%);
+  --profile-cover-bg: linear-gradient(135deg, #0d2818 0%, #14532d 55%, #1b5e20 100%);
+  --auth-side-bg: radial-gradient(ellipse at 85% 15%, rgba(255, 179, 0, 0.22), transparent 55%), linear-gradient(160deg, #0d2818 0%, #14532d 55%, #1b5e20 100%);
+  --hero-bg: linear-gradient(145deg, #0d2818 0%, #14532d 40%, #2e7d32 100%);
+  --hero-overlay: radial-gradient(ellipse at 80% 20%, rgba(255, 179, 0, 0.15), transparent 50%);
+  --feature-card-bg: #1e1e1e;
+  --feature-card-border: #333333;
+  --metric-bg: #1e1e1e;
+  --metric-border: #333333;
+  --action-card-bg: #1e1e1e;
+  --action-card-border: #333333;
+  --auth-card-bg: #1e1e1e;
+  --auth-card-border: #333333;
+  --plan-card-bg: #1e1e1e;
+  --plan-card-border: #333333;
+  --catalogue-item-bg: #1e1e1e;
+  --catalogue-item-border: #333333;
+  --card-bg: #1e1e1e;
+  --card-border: #333333;
+  --empty-state-bg: #1e1e1e;
+  --empty-state-border: #333333;
+  --list-group-border: #333333;
+  --list-group-hover: #2d2d2d;
+  --footer-bg: #0a0a0a;
+  --footer-text: #e6f5e6;
+  --footer-link: #a5d6a7;
+  --lang-switch-bg: rgba(255, 255, 255, 0.1);
+  --lang-switch-border: rgba(255, 255, 255, 0.2);
+  --lang-switch-text: #fff;
+  --lang-switch-option-bg: #1e1e1e;
+  --lang-switch-option-text: #e8f5e9;
+  --sticky-save-bg: rgba(30, 30, 30, 0.96);
+  --sticky-save-border: #333333;
+  --sticky-save-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+  --profile-avatar-border: rgba(255, 255, 255, 0.3);
+  --auth-identity-border: #333333;
+  --auth-identity-placeholder-bg: #2e7d32;
+  --auth-identity-placeholder-text: #a5d6a7;
+  --user-chip-bg: rgba(255, 255, 255, 0.1);
+  --password-meter-bg: #333333;
+  --package-card-border: #4caf50;
+  --package-card-bg: linear-gradient(160deg, #1e1e1e 60%, #1b5e20 100%);
+  --featured-plan-border: #4caf50;
+  --featured-plan-shadow: 0 8px 28px rgba(76, 175, 80, 0.18);
+  --featured-plan-badge-bg: #4caf50;
+  --featured-plan-badge-text: #fff;
+  --placeholder-photo-bg: linear-gradient(145deg, #1b5e20, #14532d);
 }
 
 *,
@@ -28,6 +141,7 @@ body {
   color: var(--ink);
   background: var(--surface);
   line-height: 1.55;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .skip-link {
@@ -53,10 +167,11 @@ button:focus-visible,
 }
 
 .hub-nav {
-  background: linear-gradient(135deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  background: var(--navbar-bg);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
+  transition: background 0.3s ease;
 }
 
 .hub-nav .navbar-brand {
@@ -97,15 +212,17 @@ button:focus-visible,
   height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.65);
+  border: 2px solid var(--profile-avatar-border);
+  transition: border-color 0.3s ease;
 }
 
 /* Professional profile / auth surfaces */
 .profile-cover {
-  background: linear-gradient(135deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  background: var(--profile-cover-bg);
   color: #fff;
   border-radius: 1rem;
   box-shadow: var(--shadow);
+  transition: background 0.3s ease;
 }
 
 .profile-avatar-lg {
@@ -170,13 +287,14 @@ button:focus-visible,
   position: sticky;
   bottom: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--sticky-save-bg);
   backdrop-filter: blur(6px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--sticky-save-border);
   border-radius: 0.85rem;
-  box-shadow: 0 -4px 20px rgba(20, 83, 45, 0.10);
+  box-shadow: var(--sticky-save-shadow);
   padding: 0.85rem 1rem;
   margin-top: 1.25rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .auth-brand-icon {
@@ -218,10 +336,9 @@ button:focus-visible,
 }
 
 .auth-side-panel {
-  background:
-    radial-gradient(ellipse at 85% 15%, rgba(232, 163, 23, 0.22), transparent 55%),
-    linear-gradient(160deg, #0f3d22 0%, var(--forest) 55%, #1a5c32 100%);
+  background: var(--auth-side-bg);
   color: #fff;
+  transition: background 0.3s ease;
 }
 
 .auth-side-panel .auth-feature {
@@ -241,45 +358,49 @@ button:focus-visible,
   height: 76px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--border);
+  border: 3px solid var(--auth-identity-border);
+  transition: border-color 0.3s ease;
 }
 
 .auth-identity-placeholder {
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  border: 3px solid var(--border);
-  background: #eef6ee;
-  color: var(--leaf);
+  border: 3px solid var(--auth-identity-border);
+  background: var(--auth-identity-placeholder-bg);
+  color: var(--auth-identity-placeholder-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 2.2rem;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .user-chip {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--user-chip-bg);
   padding: 0.35rem 0.75rem;
   border-radius: 2rem;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  transition: background 0.3s ease;
 }
 
 .lang-switch .form-select {
   width: auto;
   min-width: 4.2rem;
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
+  background-color: var(--lang-switch-bg);
+  border-color: var(--lang-switch-border);
+  color: var(--lang-switch-text);
   font-size: 0.8rem;
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .lang-switch .form-select option {
-  color: #212529;
-  background: #fff;
+  color: var(--lang-switch-option-text);
+  background: var(--lang-switch-option-bg);
 }
 
 .btn-hub {
@@ -320,18 +441,19 @@ button:focus-visible,
 .btn-outline-success { border-radius: 0.6rem; font-weight: 500; }
 
 .hero {
-  background: linear-gradient(145deg, #0f3d22 0%, var(--forest) 40%, #1e6b38 100%);
+  background: var(--hero-bg);
   color: #fff;
   border-radius: 1.25rem;
   overflow: hidden;
   position: relative;
+  transition: background 0.3s ease;
 }
 
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 80% 20%, rgba(232, 163, 23, 0.15), transparent 50%);
+  background: var(--hero-overlay);
   pointer-events: none;
 }
 
@@ -369,13 +491,13 @@ button:focus-visible,
 .hero-stat h4 { margin-top: 0.5rem; font-weight: 700; }
 
 .feature-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--feature-card-bg);
+  border: 1px solid var(--feature-card-border);
   border-radius: var(--radius);
   padding: 1.5rem;
   height: 100%;
   box-shadow: var(--shadow);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.3s ease, border-color 0.3s ease;
 }
 
 .feature-card:hover {
@@ -413,14 +535,15 @@ button:focus-visible,
 }
 
 .metric {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--metric-bg);
+  border: 1px solid var(--metric-border);
   border-radius: var(--radius);
   padding: 1.15rem 1.25rem;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .metric span {
@@ -443,13 +566,13 @@ button:focus-visible,
   flex-direction: column;
   gap: 0.35rem;
   padding: 1.35rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--action-card-border);
   border-radius: var(--radius);
-  background: var(--card);
+  background: var(--action-card-bg);
   text-decoration: none;
   color: var(--ink);
   box-shadow: var(--shadow);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.3s ease;
   height: 100%;
 }
 
@@ -466,11 +589,12 @@ button:focus-visible,
 .auth-card {
   max-width: 480px;
   margin: 1.5rem auto 2rem;
-  background: var(--card);
+  background: var(--auth-card-bg);
   padding: 2rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--auth-card-border);
   border-radius: 1.25rem;
   box-shadow: var(--shadow);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .auth-card.wide { max-width: 640px; }
@@ -503,7 +627,7 @@ button:focus-visible,
 
 .password-meter {
   height: 8px;
-  background: #e9ecef;
+  background: var(--password-meter-bg);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -511,18 +635,18 @@ button:focus-visible,
 .password-meter div {
   height: 100%;
   width: 0;
-  background: #dc3545;
+  background: var(--password-meter-weak);
   transition: width 0.2s, background 0.2s;
   border-radius: 10px;
 }
 
 .plan-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--plan-card-bg);
+  border: 1px solid var(--plan-card-border);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.3s ease, border-color 0.3s ease;
 }
 
 .plan-card:hover {
@@ -531,8 +655,8 @@ button:focus-visible,
 }
 
 .plan-card.featured {
-  border: 2px solid var(--leaf);
-  box-shadow: 0 8px 28px rgba(36, 107, 48, 0.18);
+  border: 2px solid var(--featured-plan-border);
+  box-shadow: var(--featured-plan-shadow);
   position: relative;
 }
 
@@ -541,8 +665,8 @@ button:focus-visible,
   position: absolute;
   top: -0.65rem;
   right: 1rem;
-  background: var(--leaf);
-  color: #fff;
+  background: var(--featured-plan-badge-bg);
+  color: var(--featured-plan-badge-text);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -569,10 +693,10 @@ button:focus-visible,
 .catalogue-item {
   height: 100%;
   padding: 0.9rem 1rem;
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--catalogue-item-bg);
+  border: 1px solid var(--catalogue-item-border);
   border-radius: 0.75rem;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background 0.3s ease, border-color 0.3s ease;
 }
 
 .catalogue-item:hover { border-color: var(--leaf); }
@@ -612,19 +736,22 @@ button:focus-visible,
 
 .placeholder-photo {
   height: 280px;
-  background: linear-gradient(145deg, #e8efe5, #d4e0d2);
+  background: var(--placeholder-photo-bg);
   border-radius: var(--radius);
   display: grid;
   place-items: center;
   font-size: 4.5rem;
+  color: var(--placeholder-photo-text);
+  transition: background 0.3s ease;
 }
 
 .card {
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow);
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.3s ease;
+  background: var(--card-bg);
 }
 
 .card:hover {
@@ -641,10 +768,11 @@ button:focus-visible,
 .empty-state {
   text-align: center;
   padding: 2.5rem 1.5rem;
-  background: var(--card);
-  border: 1px dashed var(--border);
+  background: var(--empty-state-bg);
+  border: 1px dashed var(--empty-state-border);
   border-radius: var(--radius);
   color: var(--muted);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .empty-state .empty-icon {
@@ -653,13 +781,13 @@ button:focus-visible,
   opacity: 0.7;
 }
 
-.list-group-item { border-color: var(--border); }
-.list-group-item-action:hover { background: #f0f5ef; }
+.list-group-item { border-color: var(--list-group-border); transition: background 0.3s ease; }
+.list-group-item-action:hover { background: var(--list-group-hover); }
 
-.hub-footer { background: #0d2818; color: #e6f0e7; }
+.hub-footer { background: var(--footer-bg); color: var(--footer-text); transition: background 0.3s ease; }
 
 .hub-footer a {
-  color: #c8dcc9;
+  color: var(--footer-link);
   text-decoration: none;
   font-size: 0.9rem;
 }

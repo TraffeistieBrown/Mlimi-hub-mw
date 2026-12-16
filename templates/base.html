@@ -47,6 +47,10 @@
           {% endif %}
         </ul>
         <div class="d-flex flex-wrap align-items-center gap-2 text-white nav-actions">
+          <button type="button" class="btn btn-sm btn-outline-light theme-toggle" id="theme-toggle" aria-label="{% trans 'Toggle dark/light mode' %}" title="{% trans 'Toggle dark/light mode' %}">
+            <i class="bi bi-sun-fill" id="theme-icon-light"></i>
+            <i class="bi bi-moon-fill d-none" id="theme-icon-dark"></i>
+          </button>
           {% if user.is_authenticated %}
             <a class="nav-link d-inline-flex align-items-center gap-1 px-2" href="{% url 'accounts:profile' %}" aria-label="{% trans 'Profile' %}" title="{% trans 'Profile' %}">
               {% if user.photo %}<img src="{{ user.photo.url }}" class="profile-avatar" alt="">{% else %}<i class="bi bi-person-circle fs-5" aria-hidden="true"></i>{% endif %}

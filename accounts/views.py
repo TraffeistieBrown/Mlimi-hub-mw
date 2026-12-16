@@ -51,7 +51,17 @@ def set_language(request):
     if not url_has_allowed_host_and_scheme(next_url,allowed_hosts={request.get_host()},require_https=request.is_secure()):
         next_url='/'
     response=redirect(next_url)
-    response.set_cookie(settings.LANGUAGE_COOKIE_NAME,lang,max_age=365*24*60*60,path=settings.LANGUAGE_COOKIE_PATH,domain=settings.LANGUAGE_COOKIE_DOMAIN,secure=settings.LANGUAGE_COOKIE_SECURE,httponly=settings.LANGUAGE_COOKIE_HTTPONLY,samesite=settings.LANGUAGE_COOKIE_SAMESITE)
+    from django.conf import settings as dj_settings
+    response.set_cookie(
+        dj_settings.LANGUAGE_COOKIE_NAME,
+        lang,
+        max_age=365*24*60*60,
+        path=dj_settings.LANGUAGE_COOKIE_PATH,
+        domain=dj_settings.LANGUAGE_COOKIE_DOMAIN,
+        secure=dj_settings.LANGUAGE_COOKIE_SECURE,
+        httponly=dj_settings.LANGUAGE_COOKIE_HTTPONLY,
+        samesite=dj_settings.LANGUAGE_COOKIE_SAMESITE
+    )
     return response
 @login_required
 def profile_view(request):
@@ -81,6 +91,15 @@ def edit_profile(request):
         lang=request.user.preferred_language
         request.session['language']=lang
         from django.conf import settings as dj_settings
-        response.set_cookie(dj_settings.LANGUAGE_COOKIE_NAME,lang,max_age=365*24*60*60,samesite='Lax')
+        response.set_cookie(
+            dj_settings.LANGUAGE_COOKIE_NAME,
+            lang,
+            max_age=365*24*60*60,
+            path=dj_settings.LANGUAGE_COOKIE_PATH,
+            domain=dj_settings.LANGUAGE_COOKIE_DOMAIN,
+            secure=dj_settings.LANGUAGE_COOKIE_SECURE,
+            httponly=dj_settings.LANGUAGE_COOKIE_HTTPONLY,
+            samesite=dj_settings.LANGUAGE_COOKIE_SAMESITE
+        )
         return response
     return render(request,'accounts/edit_profile.html',{'user_form':user_form,'farm_form':farm_form,'profile_obj':profile_obj})
